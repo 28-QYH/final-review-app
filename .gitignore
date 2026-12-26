@@ -1,0 +1,9 @@
+# 构建产物与签名密钥（不要提交）
+build/
+*.jks
+*.keystore
+app/assets/www/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

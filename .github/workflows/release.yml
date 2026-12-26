@@ -1,0 +1,26 @@
+name: release-apk
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release with APK + latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" update/*.apk update/latest.json --clobber
+            gh release edit "$TAG" --latest
+          else
+            gh release create "$TAG" update/*.apk update/latest.json --title "期末复习 $TAG" --notes-file update/notes.md --latest
+          fi

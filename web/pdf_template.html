@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee1">
+<title>{{TITLE}} · 期末复习</title>
+<style>
+:root {
+  --paper: #f4eee1;
+  --card: #fffdf7;
+  --ink: #2c2a25;
+  --ink-2: #6b6558;
+  --ink-3: #9a927f;
+  --line: #e3d9c4;
+  --accent: {{ACCENT}};
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; padding: 0;
+  background: #e7e1d2;
+  color: var(--ink);
+  font-family: var(--sans);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+button { font-family: inherit; }
+
+/* ---------- 顶栏 ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 6px;
+  height: 50px; padding: 0 10px;
+  background: rgba(244, 238, 225, .94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.back {
+  flex: none; font-size: 14px; font-weight: 600; color: var(--accent);
+  text-decoration: none; padding: 8px 8px 8px 2px;
+}
+.ttl { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.ttl b { font-family: var(--serif); font-size: 15.5px; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ttl span { flex: none; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.tocbtn {
+  flex: none; font-size: 12.5px; font-weight: 600; color: var(--accent);
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 11px;
+}
+.tocbtn:active { background: #f1e9d6; }
+.pbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.pbar i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+/* ---------- 页面列表 ---------- */
+.pages { max-width: 720px; margin: 0 auto; padding: 8px 10px calc(28px + env(safe-area-inset-bottom)); }
+.hint { margin: 6px 0 12px; text-align: center; font-size: 12px; color: var(--ink-2); letter-spacing: .04em; }
+.pg { margin: 0 0 10px; scroll-margin-top: 58px; }
+.pg img {
+  display: block; width: 100%; height: auto;
+  background: #fff; border-radius: 6px;
+  box-shadow: 0 3px 14px rgba(40, 35, 20, .16);
+}
+.end { text-align: center; margin: 20px 0 6px; }
+.endbtn {
+  display: inline-block; padding: 11px 22px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line);
+  color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 4px 12px rgba(60, 45, 20, .07);
+}
+.endbtn:active { background: #f1e9d6; }
+
+/* ---------- 回到顶部 ---------- */
+.top {
+  position: fixed; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 15;
+  width: 42px; height: 42px; border-radius: 50%; border: none;
+  background: var(--accent); color: #fff; font-size: 18px; line-height: 1;
+  box-shadow: 0 6px 16px rgba(30, 35, 50, .28);
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- 目录抽屉 ---------- */
+.mask { position: fixed; inset: 0; z-index: 30; background: rgba(20, 18, 12, .42); }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 31;
+  max-height: 68vh; display: flex; flex-direction: column;
+  background: var(--card); border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, .22);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: sheetIn .22s ease;
+}
+@keyframes sheetIn { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 10px; border-bottom: 1px solid var(--line); }
+.sheet-h b { font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.sheet-h button { border: none; background: transparent; color: var(--accent); font-size: 14px; font-weight: 600; padding: 6px 4px; }
+.sheet-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 8px 16px; }
+.toc-item { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); font-size: 14px; }
+.toc-item:active { background: #f1e9d6; }
+.toc-item.lv1 { font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--accent); margin-top: 4px; }
+.toc-item.lv2 { padding-left: 28px; font-size: 13.5px; }
+.toc-item .t { min-width: 0; flex: 1; }
+.toc-item .pn { flex: none; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back js-back" href="../index.html">‹ 目录</a>
+  <div class="ttl"><b>{{TITLE}}</b><span id="pageN">1 / {{N}}</span></div>
+  <button class="tocbtn" id="tocBtn" type="button">目录</button>
+  <div class="pbar"><i id="pbar"></i></div>
+</header>
+
+<main class="pages" id="pages">
+  <p class="hint">共 {{N}} 页 · 双指放大看细节</p>
+{{IMGS}}
+  <div class="end"><a class="endbtn js-back" href="../index.html">已到底 · 返回目录</a></div>
+</main>
+
+<button class="top" id="topBtn" type="button" aria-label="回到顶部">↑</button>
+
+<div class="mask" id="mask" hidden></div>
+<section class="sheet" id="sheet" hidden>
+  <div class="sheet-h"><b>目录</b><button id="sheetClose" type="button">关闭</button></div>
+  <div class="sheet-list" id="sheetList"></div>
+</section>
+
+<script>
+(function () {
+  var N = {{N}};
+  var TOC = {{TOC}};
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.pg'));
+  var pageN = document.getElementById('pageN');
+  var pbar = document.getElementById('pbar');
+  var topBtn = document.getElementById('topBtn');
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    pbar.style.width = Math.min(100, Math.max(0, y / max * 100)) + '%';
+    if (y > 700) topBtn.classList.add('show'); else topBtn.classList.remove('show');
+    var probe = y + 96;
+    var cur = 1;
+    for (var i = 0; i < pages.length; i++) {
+      if (pages[i].offsetTop <= probe) cur = i + 1; else break;
+    }
+    pageN.textContent = cur + ' / ' + N;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  var backs = document.querySelectorAll('a.js-back');
+  for (var i = 0; i < backs.length; i++) {
+    backs[i].addEventListener('click', function (e) {
+      if (history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  }
+
+  // 目录
+  var sheet = document.getElementById('sheet');
+  var mask = document.getElementById('mask');
+  var list = document.getElementById('sheetList');
+  for (var j = 0; j < TOC.length; j++) {
+    var lv = TOC[j][0], title = TOC[j][1], pg = TOC[j][2];
+    var a = document.createElement('a');
+    a.className = 'toc-item lv' + (lv >= 2 ? 2 : 1);
+    a.href = '#p' + pg;
+    a.setAttribute('data-pg', pg);
+    var t = document.createElement('span'); t.className = 't'; t.textContent = title;
+    var pn = document.createElement('span'); pn.className = 'pn'; pn.textContent = 'P' + pg;
+    a.appendChild(t); a.appendChild(pn);
+    list.appendChild(a);
+  }
+  function openSheet() { sheet.hidden = false; mask.hidden = false; }
+  function closeSheet() { sheet.hidden = true; mask.hidden = true; }
+  document.getElementById('tocBtn').addEventListener('click', openSheet);
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  mask.addEventListener('click', closeSheet);
+  list.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.toc-item') : null;
+    if (!a) return;
+    e.preventDefault();
+    var n = parseInt(a.getAttribute('data-pg'), 10);
+    var el = document.getElementById('p' + n);
+    closeSheet();
+    if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  });
+})();
+</script>
+</body>
+</html>

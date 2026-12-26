@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#050c17" flood-opacity=".42"/>
+    </filter>
+  </defs>
+  <g transform="rotate(-6 512 512)" filter="url(#sh)">
+    <rect x="292" y="292" width="440" height="440" rx="70" fill="#b23a2f"/>
+    <rect x="309" y="309" width="406" height="406" rx="55" fill="none" stroke="#fffdf7" stroke-opacity=".62" stroke-width="8"/>
+    <text x="512" y="519" text-anchor="middle" dominant-baseline="central" font-family="'KaiTi','STKaiti','Noto Serif SC','SimSun',serif" font-weight="700" font-size="330" fill="#fffdf7">过</text>
+  </g>
+</svg>

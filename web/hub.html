@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee1">
+<title>期末复习</title>
+<style>
+:root {
+  --paper: #f4eee1;
+  --card: #fffdf7;
+  --ink: #2c2a25;
+  --ink-2: #6b6558;
+  --ink-3: #9a927f;
+  --line: #e3d9c4;
+  --navy: #1f3a5f;
+  --navy-2: #162c49;
+  --seal: #b23a2f;
+  --gold: #f6d77a;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; overscroll-behavior-y: none; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background:
+    radial-gradient(1100px 560px at 12% -8%, #fbf7ee 0%, transparent 60%),
+    radial-gradient(900px 520px at 108% 108%, #e9dfc9 0%, transparent 55%),
+    var(--paper);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom)); }
+
+/* ---------- 顶栏 ---------- */
+.h-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.h-brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.h-brand .seal {
+  width: 46px; height: 46px; flex: none; border-radius: 12px;
+  background: var(--navy); color: #fffdf7; display: grid; place-items: center;
+  font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.05;
+  writing-mode: vertical-rl; letter-spacing: .06em;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22), 0 5px 14px rgba(31, 58, 95, .25);
+}
+.h-brand h1 { font-family: var(--serif); font-size: 21px; margin: 0; letter-spacing: .05em; }
+.h-brand p { margin: 3px 0 0; font-size: 12px; color: var(--ink-2); }
+.h-today { text-align: right; flex: none; }
+.h-today b { display: block; font-family: var(--serif); font-size: 28px; color: var(--navy); line-height: 1; font-variant-numeric: tabular-nums; }
+.h-today span { font-size: 11.5px; color: var(--ink-3); letter-spacing: .08em; }
+
+/* ---------- 继续上次 ---------- */
+.resume {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 10px 14px 10px 12px; margin-bottom: 14px;
+  text-decoration: none; color: var(--ink);
+  box-shadow: 0 6px 18px rgba(60, 45, 20, .06);
+  transition: transform .15s ease;
+}
+.resume:active { transform: scale(.985); }
+.resume .dot {
+  width: 36px; height: 36px; flex: none; border-radius: 10px;
+  display: grid; place-items: center; color: #fffdf7;
+  font-family: var(--serif); font-size: 17px; font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .22);
+}
+.resume .r-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.resume .r-txt em { font-style: normal; font-size: 10.5px; color: var(--ink-3); letter-spacing: .14em; }
+.resume .r-txt b { font-family: var(--serif); font-size: 16.5px; color: var(--navy); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resume .r-go { flex: none; font-size: 20px; color: var(--ink-3); line-height: 1; padding-bottom: 2px; }
+
+/* ---------- 科目标题分隔 ---------- */
+.sec { display: flex; align-items: center; gap: 10px; margin: 2px 2px 12px; }
+.sec::before, .sec::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.sec span { font-size: 11px; color: var(--ink-3); letter-spacing: .22em; white-space: nowrap; }
+
+/* ---------- 六科卡片 ---------- */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  min-height: 182px; padding: 14px 15px 13px;
+  border-radius: 22px; overflow: hidden;
+  color: #fffdf7; text-decoration: none;
+  background:
+    radial-gradient(120% 130% at 100% 0%, rgba(255, 255, 255, .20) 0%, transparent 55%),
+    linear-gradient(152deg, var(--c1) 0%, var(--c2) 100%);
+  box-shadow: 0 10px 24px rgba(30, 35, 50, .18), inset 0 0 0 1px rgba(255, 255, 255, .07);
+  transition: transform .15s ease;
+  -webkit-user-select: none; user-select: none;
+}
+.card:active { transform: scale(.97); }
+.card .wm {
+  position: absolute; right: -8px; bottom: -30px;
+  font-family: var(--serif); font-weight: 700; font-size: 122px; line-height: 1;
+  color: rgba(255, 255, 255, .11); pointer-events: none;
+}
+.card .tag {
+  align-self: flex-start; font-size: 10.5px; letter-spacing: .08em;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); color: rgba(255, 253, 247, .93);
+  white-space: nowrap;
+}
+.card h2 {
+  font-family: var(--serif); font-size: 23px; font-weight: 700;
+  margin: 11px 0 3px; letter-spacing: .03em; line-height: 1.25;
+  white-space: nowrap;
+}
+.card h2.long { font-size: 20px; font-size: clamp(17px, 5.2vw, 20px); white-space: normal; }
+.card p { margin: 0; font-size: 12px; line-height: 1.55; color: rgba(255, 253, 247, .78); }
+.card .meta { margin-top: auto; padding-top: 10px; font-size: 11.5px; color: rgba(255, 253, 247, .86); letter-spacing: .02em; }
+.card .prog { margin-top: auto; padding-top: 10px; }
+.card .prog .bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .24); overflow: hidden; }
+.card .prog .bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--gold); }
+.card .prog .pt { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-size: 11px; color: rgba(255, 253, 247, .86); }
+.card .prog .pt b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.foot { text-align: center; font-size: 11.5px; color: var(--ink-3); line-height: 1.8; margin: 20px 0 0; letter-spacing: .03em; }
+.upd {
+  display: block; margin: 12px auto 0; padding: 8px 18px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink-2); font-size: 12px; letter-spacing: .04em;
+  box-shadow: 0 4px 12px rgba(60, 45, 20, .05);
+}
+.upd:active { background: #f1e9d6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="h-top">
+    <div class="h-brand">
+      <span class="seal">期末</span>
+      <div>
+        <h1>期末复习</h1>
+        <p>大一上 · 六科 · 离线随身版</p>
+      </div>
+    </div>
+    <div class="h-today"><b id="d-day">25</b><span id="d-mon">12 月</span></div>
+  </header>
+
+  <a class="resume" id="resume" hidden>
+    <span class="dot" id="resume-dot">习</span>
+    <span class="r-txt"><em>继续上次</em><b id="resume-name">—</b></span>
+    <span class="r-go">›</span>
+  </a>
+
+  <div class="sec"><span>全部科目</span></div>
+
+  <nav class="grid">
+    <a class="card" href="c.html" data-id="c" style="--c1:#1f6f5c;--c2:#123f36">
+      <i class="wm">C</i>
+      <span class="tag">题目 + 答案</span>
+      <h2>C 语言</h2>
+      <p>复习题 · 12 章速查</p>
+      <div class="meta">46 基础题 · 6 编程题</div>
+    </a>
+
+    <a class="card" href="xis.html" data-id="xis" style="--c1:#b23a2f;--c2:#7e2820">
+      <i class="wm">习</i>
+      <span class="tag">背诵卡</span>
+      <h2>习思</h2>
+      <p>填空 58 · 简答 30</p>
+      <div class="prog">
+        <div class="bar"><i id="pg-xis-bar"></i></div>
+        <div class="pt"><span>已掌握</span><b id="pg-xis">0 / 88</b></div>
+      </div>
+    </a>
+
+    <a class="card" href="eng.html" data-id="eng" style="--c1:#2a4c78;--c2:#16283f">
+      <i class="wm">英</i>
+      <span class="tag">互动学习</span>
+      <h2>英语</h2>
+      <p>120 题 + 4 篇作文</p>
+      <div class="prog">
+        <div class="bar"><i id="pg-eng-bar"></i></div>
+        <div class="pt"><span>已掌握</span><b id="pg-eng">0 / 120</b></div>
+      </div>
+    </a>
+
+    <a class="card" href="pdf/gaoshu.html" data-id="gs" style="--c1:#2f5c9e;--c2:#18305c">
+      <i class="wm">数</i>
+      <span class="tag">PDF · 34 页</span>
+      <h2>高等数学</h2>
+      <p>上册 · 题型分类完整题解</p>
+      <div class="meta">43 题 · 带目录</div>
+    </a>
+
+    <a class="card" href="pdf/wuli.html" data-id="ph" style="--c1:#0f6b7d;--c2:#0a3c4c">
+      <i class="wm">物</i>
+      <span class="tag">PDF · 43 页</span>
+      <h2>物理</h2>
+      <p>复习题 · 逐题精讲</p>
+      <div class="meta">92 题 · 带目录</div>
+    </a>
+
+    <a class="card" href="pdf/jisuan.html" data-id="cs" style="--c1:#5d4a86;--c2:#33264f">
+      <i class="wm">算</i>
+      <span class="tag">PDF · 31 页</span>
+      <h2 class="long">计算思维导论</h2>
+      <p>期末复习题 · 全解全析</p>
+      <div class="meta">48 题 · 带目录</div>
+    </a>
+  </nav>
+
+  <p class="foot">六科资料全部内置于 App · 断网也能用<br>学习进度只保存在本机</p>
+  <button class="upd" id="upd-btn" type="button" hidden>检查更新</button>
+</div>
+
+<script>
+(function () {
+  var SUBJ = {
+    c:   { name: 'C 语言',       c1: '#1f6f5c', c2: '#123f36', href: 'c.html',          glyph: 'C' },
+    xis: { name: '习思',         c1: '#b23a2f', c2: '#7e2820', href: 'xis.html',        glyph: '习' },
+    eng: { name: '英语',         c1: '#2a4c78', c2: '#16283f', href: 'eng.html',        glyph: '英' },
+    gs:  { name: '高等数学',     c1: '#2f5c9e', c2: '#18305c', href: 'pdf/gaoshu.html', glyph: '数' },
+    ph:  { name: '物理',         c1: '#0f6b7d', c2: '#0a3c4c', href: 'pdf/wuli.html',   glyph: '物' },
+    cs:  { name: '计算思维导论', c1: '#5d4a86', c2: '#33264f', href: 'pdf/jisuan.html', glyph: '算' }
+  };
+  var LAST_KEY = 'finalreview.last';
+
+  // 今天的日期
+  try {
+    var d = new Date();
+    document.getElementById('d-day').textContent = d.getDate();
+    document.getElementById('d-mon').textContent = (d.getMonth() + 1) + ' 月 · 周' + '日一二三四五六'.charAt(d.getDay());
+  } catch (e) {}
+
+  // 继续上次
+  function renderResume() {
+    var el = document.getElementById('resume');
+    var id = null;
+    try { id = localStorage.getItem(LAST_KEY); } catch (e) {}
+    var s = id && SUBJ[id];
+    if (!s) { el.hidden = true; return; }
+    el.href = s.href;
+    el.setAttribute('data-id', id);
+    var dot = document.getElementById('resume-dot');
+    dot.textContent = s.glyph;
+    dot.style.background = 'linear-gradient(150deg,' + s.c1 + ',' + s.c2 + ')';
+    document.getElementById('resume-name').textContent = s.name;
+    el.hidden = false;
+  }
+
+  // 习思 / 英语 的掌握进度（读它们在 localStorage 里的存档）
+  function readStore(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+  function mastered(store) {
+    var n = 0;
+    if (store && store.cards) {
+      for (var k in store.cards) { if (store.cards[k] === 2) n++; }
+    }
+    return n;
+  }
+  function renderProgress() {
+    var pairs = [['xis', 'xs-bk-v2', 88], ['eng', 'en-rev-v1', 120]];
+    for (var i = 0; i < pairs.length; i++) {
+      var id = pairs[i][0], key = pairs[i][1], total = pairs[i][2];
+      var n = mastered(readStore(key));
+      if (n > total) n = total;
+      var txt = document.getElementById('pg-' + id);
+      var bar = document.getElementById('pg-' + id + '-bar');
+      if (txt) txt.textContent = n + ' / ' + total;
+      if (bar) bar.style.width = (total ? n / total * 100 : 0) + '%';
+    }
+  }
+
+  function remember(id) {
+    if (!SUBJ[id]) return;
+    try { localStorage.setItem(LAST_KEY, id); } catch (e) {}
+  }
+
+  var cards = document.querySelectorAll('.card[data-id], .resume[data-id]');
+  for (var i = 0; i < cards.length; i++) {
+    (function (el) {
+      el.addEventListener('click', function () { remember(el.getAttribute('data-id')); });
+    })(cards[i]);
+  }
+
+  renderResume();
+  renderProgress();
+  window.addEventListener('pageshow', function () { renderResume(); renderProgress(); });
+
+  // 检查更新（仅 App 内可用；浏览器预览时隐藏）
+  (function () {
+    var btn = document.getElementById('upd-btn');
+    if (!btn) return;
+    var has = false;
+    try { has = !!(window.AndroidApp && AndroidApp.checkUpdate); } catch (e) {}
+    if (!has) { btn.hidden = true; return; }
+    var v = '';
+    try { v = AndroidApp.getAppVersion ? AndroidApp.getAppVersion() : ''; } catch (e) {}
+    btn.textContent = '检查更新' + (v ? ' · 当前 v' + v : '');
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      try { AndroidApp.checkUpdate(); } catch (e) {}
+    });
+  })();
+})();
+</script>
+</body>
+</html>

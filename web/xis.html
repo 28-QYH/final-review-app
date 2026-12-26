@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16283f">
+<title>习思 · 作业答案背诵</title>
+<style>
+:root {
+  --paper: #f4eee1;
+  --card: #fffdf7;
+  --ink: #2c2a25;
+  --ink-2: #6b6558;
+  --ink-3: #9a927f;
+  --line: #e3d9c4;
+  --navy: #1f3a5f;
+  --navy-2: #162c49;
+  --seal: #b23a2f;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --kai: "KaiTi", "STKaiti", "Kaiti SC", "FangSong", "Noto Serif SC", "SimSun", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; overscroll-behavior-y: none; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background:
+    radial-gradient(1100px 560px at 12% -8%, #fbf7ee 0%, transparent 60%),
+    radial-gradient(900px 520px at 108% 108%, #e9dfc9 0%, transparent 55%),
+    var(--paper);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; }
+[hidden] { display: none !important; }
+
+/* ================= home ================= */
+.home-inner { max-width: 720px; margin: 0 auto; padding: calc(26px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom)); }
+.h-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.h-brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.h-brand .seal {
+  width: 46px; height: 46px; flex: none; border-radius: 12px;
+  background: var(--navy); color: #fffdf7; display: grid; place-items: center;
+  font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.05;
+  writing-mode: vertical-rl; letter-spacing: .06em;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22), 0 5px 14px rgba(31, 58, 95, .25);
+}
+.h-brand h1 { font-family: var(--serif); font-size: 21px; margin: 0; letter-spacing: .05em; }
+.h-brand p { margin: 3px 0 0; font-size: 12px; color: var(--ink-2); }
+.h-today { text-align: right; flex: none; }
+.h-today b { display: block; font-family: var(--serif); font-size: 28px; color: var(--navy); line-height: 1; font-variant-numeric: tabular-nums; }
+.h-today span { font-size: 11.5px; color: var(--ink-3); letter-spacing: .08em; }
+
+.book {
+  position: relative; border-radius: 22px; padding: 21px 22px 19px; color: #fff;
+  overflow: hidden; min-height: 172px; display: flex; flex-direction: column;
+  box-shadow: 0 14px 34px rgba(30, 35, 50, .22);
+}
+.book.p-all { background: radial-gradient(110% 130% at 100% 0%, #3f6a99 0%, transparent 55%), linear-gradient(150deg, #16283f 0%, #1f3a5f 60%, #2a4c78 100%); }
+.book.p-1 { background: radial-gradient(110% 130% at 100% 0%, #3d6f8e 0%, transparent 55%), linear-gradient(150deg, #10233a 0%, #1d3f5e 60%, #2a5a80 100%); }
+.book.p-2 { background: radial-gradient(110% 130% at 100% 0%, #b06a3f 0%, transparent 55%), linear-gradient(150deg, #3a1c14 0%, #5a2c1c 60%, #7a4126 100%); }
+.book.p-3 { background: radial-gradient(110% 130% at 100% 0%, #3f8a6c 0%, transparent 55%), linear-gradient(150deg, #0f2a22 0%, #1c4536 60%, #295e4a 100%); }
+.book-wm {
+  position: absolute; right: -8px; top: -26px; font-family: var(--serif); font-size: 150px;
+  font-weight: 700; color: rgba(255, 255, 255, .08); line-height: 1; pointer-events: none; user-select: none;
+}
+.book-eyebrow { font-size: 12px; letter-spacing: .22em; opacity: .65; }
+.book-title { font-family: var(--serif); font-size: 27px; font-weight: 700; letter-spacing: .04em; margin-top: 7px; }
+.book-sub { font-size: 13px; opacity: .72; margin-top: 4px; }
+.bp-bar { margin-top: 16px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .16); display: flex; overflow: hidden; }
+.bp-bar i { display: block; height: 100%; transition: width .3s ease; }
+.bp-m { background: #f2d58a; }
+.bp-l { background: rgba(255, 255, 255, .55); }
+.bp-legend { display: flex; gap: 16px; margin-top: 10px; font-size: 12px; opacity: .88; flex-wrap: wrap; }
+.bp-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.bp-legend b { font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot.m { background: #f2d58a; }
+.dot.l { background: rgba(255, 255, 255, .55); }
+.dot.n { background: rgba(255, 255, 255, .18); }
+
+.pick { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.seg { display: flex; background: #eae1cd; border-radius: 13px; padding: 4px; gap: 4px; }
+.seg button {
+  flex: 1; border: 0; background: transparent; padding: 11px 12px; border-radius: 10px;
+  font-size: 15px; color: var(--ink-2); cursor: pointer; transition: all .15s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.seg button.on { background: #fffdf7; color: var(--navy); font-weight: 700; box-shadow: 0 2px 8px rgba(40, 30, 10, .12); }
+.seg .cnt { font-size: 12px; color: var(--ink-3); font-weight: 400; }
+.seg button.on .cnt { color: var(--navy); opacity: .7; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips button {
+  border: 1px solid var(--line); background: transparent; border-radius: 999px;
+  padding: 8px 13px; font-size: 14px; color: var(--ink-2); cursor: pointer; transition: all .15s;
+  display: inline-flex; gap: 5px; align-items: center;
+}
+.chips button .cnt { font-size: 12px; opacity: .65; }
+.chips button:hover { border-color: #c9bca0; }
+.chips button.on { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
+.chips button.on .cnt { opacity: .8; }
+
+.h-actions { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
+.act {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  border-radius: 18px; padding: 16px 20px; cursor: pointer; text-align: left;
+  border: 1px solid transparent; transition: transform .15s, box-shadow .15s, opacity .15s, border-color .15s;
+}
+.act:active { transform: scale(.985); }
+.act.primary { background: linear-gradient(140deg, #24466f, #1a3355); color: #fff; box-shadow: 0 10px 24px rgba(31, 58, 95, .3); }
+.act.primary:hover:not(:disabled) { box-shadow: 0 14px 30px rgba(31, 58, 95, .38); }
+.act.ghost { background: var(--card); border-color: var(--line); color: var(--ink); box-shadow: 0 4px 14px rgba(60, 45, 20, .05); }
+.act.ghost:hover:not(:disabled) { border-color: #c9bca0; }
+.act:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.act-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.act-title { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: .08em; }
+.act.ghost .act-title { color: var(--navy); }
+.act-sub { font-size: 12.5px; opacity: .78; line-height: 1.5; }
+.act.ghost .act-sub { color: var(--ink-2); opacity: 1; }
+.act-arrow { font-family: var(--serif); font-size: 26px; opacity: .7; flex: none; }
+.footnote { text-align: center; font-size: 12px; color: var(--ink-3); margin-top: 20px; line-height: 1.7; }
+
+/* ================= player ================= */
+.player { position: fixed; inset: 0; z-index: 40; color: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.player.hidden { display: none !important; }
+.player.t0 { background: radial-gradient(120% 85% at 85% 6%, #2e5a72 0%, transparent 56%), radial-gradient(95% 75% at 6% 100%, #081820 0%, transparent 60%), linear-gradient(165deg, #122630 0%, #1d3a4b 55%, #2a5268 100%); }
+.player.t1 { background: radial-gradient(120% 85% at 82% 4%, #9a4a33 0%, transparent 56%), radial-gradient(95% 75% at 4% 100%, #1c0a08 0%, transparent 60%), linear-gradient(165deg, #2a100d 0%, #4b1e16 55%, #6f3220 100%); }
+.player.t2 { background: radial-gradient(120% 85% at 84% 6%, #2f7d5f 0%, transparent 56%), radial-gradient(95% 75% at 6% 100%, #06170f 0%, transparent 60%), linear-gradient(165deg, #0c231b 0%, #163c2f 55%, #225544 100%); }
+.player.t3 { background: radial-gradient(120% 85% at 84% 6%, #5a4a99 0%, transparent 56%), radial-gradient(95% 75% at 6% 100%, #0e0a20 0%, transparent 60%), linear-gradient(165deg, #171230 0%, #2a2152 55%, #3d2f72 100%); }
+.wm {
+  position: absolute; right: -10px; bottom: 3vh; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(200px, 44vh, 420px); line-height: 1; color: rgba(255, 255, 255, .055);
+  pointer-events: none; user-select: none; z-index: 0;
+}
+.p-inner {
+  position: relative; z-index: 1; width: 100%; max-width: 720px; height: 100%; margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; min-height: 0;
+}
+.p-top { flex: none; display: flex; align-items: center; gap: 12px; padding: 6px 0 4px; }
+.p-back {
+  width: 40px; height: 40px; border-radius: 12px; border: 0; background: rgba(255, 255, 255, .12);
+  color: #fff; font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  padding-bottom: 4px; font-family: var(--serif); flex: none; transition: background .15s;
+}
+.p-back:hover { background: rgba(255, 255, 255, .2); }
+.p-prog { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.p-count { font-size: 13px; opacity: .85; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.p-count b { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+.p-bar { width: min(240px, 60%); height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.p-bar i { display: block; height: 100%; width: 0; background: #f2d58a; border-radius: 4px; transition: width .3s ease; }
+.p-meta { flex: none; width: 62px; text-align: right; font-size: 12.5px; opacity: .78; letter-spacing: .04em; }
+
+.p-card {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+  justify-content: flex-start; justify-content: safe center;
+  padding: 10px 6px; position: relative; touch-action: pan-y; cursor: grab; user-select: none;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  transition: padding-bottom .26s ease; will-change: transform;
+}
+.p-card::-webkit-scrollbar { display: none; }
+.p-card.card-in { animation: cardIn .3s ease; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+.p-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.p-badge { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .16); letter-spacing: .02em; }
+.p-flag { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; }
+.p-flag.new { background: rgba(242, 213, 138, .18); color: #f2d58a; border-color: rgba(242, 213, 138, .35); }
+.p-flag.again { background: rgba(255, 138, 128, .16); color: #ffb4ab; border-color: rgba(255, 138, 128, .35); }
+.p-flag.learn { background: rgba(140, 190, 255, .16); color: #b7d6ff; border-color: rgba(140, 190, 255, .32); }
+.p-flag.mastered { background: rgba(140, 230, 170, .16); color: #a8ecc0; border-color: rgba(140, 230, 170, .32); }
+.p-q {
+  font-family: var(--serif); font-size: clamp(23px, 4.5vw, 33px); line-height: 1.72;
+  font-weight: 600; letter-spacing: .01em; text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+}
+.p-q .blank { display: inline-block; width: 2.6em; border-bottom: 2px solid rgba(255, 255, 255, .75); margin: 0 4px; vertical-align: -1px; }
+
+.stamp {
+  position: absolute; top: 10px; font-family: var(--serif); font-size: 26px; font-weight: 700;
+  letter-spacing: .12em; padding: 7px 15px; border-radius: 12px; border: 3px solid;
+  opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 2;
+}
+.stamp.yes { left: 2%; color: #8ff0b4; border-color: #8ff0b4; background: rgba(8, 28, 20, .55); transform: rotate(-10deg); }
+.stamp.no { right: 2%; color: #ff9d92; border-color: #ff9d92; background: rgba(36, 10, 8, .55); transform: rotate(10deg); }
+.p-card.want-yes .stamp.yes { opacity: .95; }
+.p-card.want-no .stamp.no { opacity: .95; }
+
+.p-reveal-wrap { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 6px; transition: opacity .2s; }
+.player.revealed .p-reveal-wrap { opacity: 0; pointer-events: none; display: none; }
+.p-hint { font-size: 13px; opacity: .6; letter-spacing: .08em; }
+.p-reveal {
+  width: 100%; border: 0; border-radius: 16px; padding: 15px 20px; font-size: 16.5px; font-weight: 700;
+  letter-spacing: .1em; color: #1b2c42; background: linear-gradient(180deg, #fdf6e3, #f0e3c2);
+  cursor: pointer; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); transition: transform .12s;
+}
+.p-reveal:active { transform: scale(.985); }
+
+.sheet {
+  position: absolute; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #fbf7ec 0%, #f4ecda 100%); color: #2c2a25;
+  border-radius: 24px; padding: 15px 15px 13px;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, .35), 0 14px 40px rgba(0, 0, 0, .3);
+  transform: translateY(115%); opacity: 0; pointer-events: none; z-index: 5;
+  transition: transform .3s cubic-bezier(.2, .8, .25, 1), opacity .2s;
+  max-height: min(62vh, 560px); display: flex; flex-direction: column;
+}
+.player.revealed .sheet { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.player.revealed .p-card { padding-bottom: calc(var(--sheet-h, 48vh) + 12px); }
+.sheet-scroll { overflow-y: auto; padding: 3px 5px 10px; overscroll-behavior: contain; min-height: 0; }
+.ans-label { display: inline-block; font-size: 11.5px; color: var(--seal); border: 1px solid rgba(178, 58, 47, .4); padding: 1px 7px; border-radius: 4px; letter-spacing: .18em; margin-bottom: 8px; }
+.ans { font-family: var(--kai); font-size: 17.5px; line-height: 1.85; color: #3a362e; }
+.ans p { margin: 0 0 6px; }
+.ans p:last-child { margin-bottom: 0; }
+.sheet-actions { flex: none; display: flex; gap: 10px; padding-top: 10px; border-top: 1px dashed #d8cdb6; margin-top: 2px; }
+.judge {
+  flex: 1; border-radius: 14px; padding: 10px 10px 8px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  transition: transform .12s, background .15s, box-shadow .15s, filter .15s; border: 1.5px solid transparent;
+}
+.judge:active { transform: scale(.975); }
+.judge span { font-size: 16.5px; font-weight: 700; letter-spacing: .06em; }
+.judge small { font-size: 11px; opacity: .62; }
+.judge.no { background: #fffdf7; color: #a53a2f; border-color: rgba(178, 58, 47, .4); }
+.judge.no:hover { background: #f9e9e5; }
+.judge.yes { background: linear-gradient(140deg, #2f7a52, #256444); color: #fff; box-shadow: 0 6px 16px rgba(47, 122, 82, .3); }
+.judge.yes:hover { filter: brightness(1.06); }
+
+/* ---------- 随机测试 ---------- */
+.sheet-test { flex: none; padding-top: 10px; border-top: 1px dashed #d8cdb6; margin-top: 2px; }
+.t-ask { font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin: 0 0 9px 2px; }
+.t-grade { display: flex; gap: 10px; }
+.t-grade button {
+  flex: 1; border-radius: 14px; padding: 10px 10px 8px; font-size: 16px; font-weight: 700;
+  cursor: pointer; border: 1.5px solid transparent; display: flex; flex-direction: column;
+  align-items: center; gap: 1px; transition: transform .12s, filter .15s, background .15s;
+}
+.t-grade button:active { transform: scale(.975); }
+.t-grade small { font-size: 11px; opacity: .62; font-weight: 400; }
+.g-yes { background: linear-gradient(140deg, #2f7a52, #256444); color: #fff; box-shadow: 0 6px 16px rgba(47, 122, 82, .3); }
+.g-yes:hover { filter: brightness(1.06); }
+.g-no { background: #fffdf7; color: #a53a2f; border-color: rgba(178, 58, 47, .4); }
+.g-no:hover { background: #f9e9e5; }
+
+/* ---------- 弹窗 ---------- */
+.overlay { position: fixed; inset: 0; z-index: 60; background: rgba(10, 14, 20, .55); display: grid; place-items: center; padding: 20px; }
+.dialog { background: var(--card); border-radius: 20px; padding: 22px 22px 20px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); animation: dlgIn .2s ease; }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.dialog h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 20px; letter-spacing: .08em; }
+.d-info { font-size: 13.5px; color: var(--ink-2); margin: 0 0 16px; line-height: 1.6; }
+.d-label { font-size: 13px; color: var(--ink-2); letter-spacing: .18em; margin-bottom: 8px; }
+.d-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.d-opts button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 9px 16px; font-size: 14.5px; color: var(--ink-2); cursor: pointer; transition: all .15s; }
+.d-opts button:hover { border-color: #c9bca0; }
+.d-opts button.on { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
+.d-actions { display: flex; gap: 10px; }
+.d-actions button { flex: 1; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+.d-cancel { background: transparent; border-color: var(--line); color: var(--ink-2); }
+.d-go { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(31, 58, 95, .25); }
+
+.glow { position: fixed; top: 0; bottom: 0; width: 34vw; max-width: 340px; pointer-events: none; opacity: 0; transition: opacity .1s; z-index: 2; }
+.glow.left { left: 0; background: linear-gradient(90deg, rgba(255, 90, 70, .5), transparent); }
+.glow.right { right: 0; background: linear-gradient(270deg, rgba(80, 220, 140, .45), transparent); }
+
+/* ================= summary ================= */
+.player.sum {
+  display: block; overflow-y: auto;
+  background: radial-gradient(110% 80% at 86% 0%, #2e5a72 0%, transparent 55%), radial-gradient(90% 70% at 4% 100%, #081820 0%, transparent 60%), linear-gradient(165deg, #10222c 0%, #1a3344 50%, #23455a 100%);
+}
+.sum-inner { max-width: 720px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: 0 20px calc(26px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.sum-eyebrow { font-size: 13px; letter-spacing: .14em; opacity: .65; text-align: center; margin-top: 8vh; }
+.sum-title { font-family: var(--serif); font-size: 34px; letter-spacing: .14em; text-align: center; margin: 12px 0 8px; }
+.sum-sub { text-align: center; font-size: 13.5px; opacity: .74; line-height: 1.7; margin: 0 auto 24px; max-width: 480px; }
+.sum-stats {
+  display: flex; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px; padding: 17px 6px; width: 100%; max-width: 480px; margin: 0 auto 22px;
+}
+.ss { flex: 1; text-align: center; position: relative; }
+.ss + .ss::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 1px; background: rgba(255, 255, 255, .14); }
+.ss b { display: block; font-family: var(--serif); font-size: 32px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ss span { font-size: 12px; opacity: .65; letter-spacing: .1em; }
+.ss:nth-child(1) b { color: #fff; }
+.ss:nth-child(2) b { color: #f2d58a; }
+.ss:nth-child(3) b { color: #ffb4ab; }
+.sum-weak { width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 9px; }
+.sum-weak h3 { font-size: 13px; letter-spacing: .12em; opacity: .65; margin: 0 0 2px 4px; font-weight: 600; }
+.weak-item { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; overflow: hidden; }
+.weak-item summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.6; }
+.weak-item summary::-webkit-details-marker { display: none; }
+.w-badge { flex: none; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, .14); margin-top: 2px; white-space: nowrap; }
+.w-q { font-family: var(--serif); font-weight: 600; }
+.weak-item[open] summary { border-bottom: 1px dashed rgba(255, 255, 255, .16); }
+.w-a { padding: 8px 14px 14px; }
+.w-a .ans { color: rgba(255, 255, 255, .86); font-size: 15.5px; line-height: 1.8; }
+.sum-actions { width: 100%; max-width: 560px; margin: 26px auto 0; display: flex; flex-direction: column; gap: 10px; }
+.s-btn {
+  width: 100%; border-radius: 15px; padding: 13px 18px; cursor: pointer; display: flex;
+  align-items: center; justify-content: space-between; gap: 10px; border: 1px solid transparent;
+  transition: transform .12s, filter .15s; text-align: left;
+}
+.s-btn:active { transform: scale(.985); }
+.s-btn.primary { background: linear-gradient(180deg, #fdf6e3, #efe1bf); color: #1b2c42; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
+.s-btn.ghost { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .2); }
+.s-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.s-btn b { font-size: 16.5px; letter-spacing: .05em; }
+.s-sub { font-size: 12px; font-weight: 400; opacity: .68; }
+.s-arrow { font-family: var(--serif); font-size: 22px; opacity: .7; flex: none; }
+
+/* ---------- 继续上次 ---------- */
+.resume-row { display: flex; gap: 8px; margin-top: 14px; }
+.resume-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; text-align: left;
+  border: 1px solid rgba(31, 58, 95, .22); border-radius: 16px; padding: 10px 13px;
+  background: linear-gradient(135deg, #fffdf7, #f6efdd); color: var(--ink);
+  box-shadow: 0 6px 16px rgba(60, 45, 20, .07); transition: transform .12s;
+}
+.resume-main:active { transform: scale(.985); }
+.resume-main .rb-ico {
+  flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--navy); color: #f6d77a; font-size: 13px;
+}
+.resume-main .rb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.resume-main .rb-txt b { font-family: var(--serif); font-size: 15px; color: var(--navy); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resume-main .rb-txt small { font-size: 11.5px; color: var(--ink-2); }
+.resume-main .rb-go { flex: none; font-size: 13px; font-weight: 700; color: var(--seal); letter-spacing: .04em; }
+.resume-drop {
+  flex: none; width: 40px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--card); color: var(--ink-3); font-size: 14px;
+}
+.resume-drop:active { background: #f1e9d6; }
+
+/* ---------- 学习记录 ---------- */
+.rec {
+  margin-top: 18px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; padding: 14px 16px 13px; box-shadow: 0 4px 14px rgba(60, 45, 20, .05);
+}
+.rec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.rec-head b { font-family: var(--serif); font-size: 16px; letter-spacing: .06em; color: var(--navy); white-space: nowrap; }
+.rec-head span { font-size: 11.5px; color: var(--ink-2); text-align: right; line-height: 1.5; }
+.rec-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.rec-col { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.rec-col .rb-slot { height: 44px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.rec-col i { display: block; width: 100%; max-width: 26px; min-height: 3px; border-radius: 5px 5px 3px 3px; background: #c9bda2; }
+.rec-col.today i { background: var(--navy); }
+.rec-col em { font-style: normal; font-size: 10px; color: var(--ink-2); line-height: 1.1; min-height: 11px; font-variant-numeric: tabular-nums; }
+.rec-col span { font-size: 10px; color: var(--ink-3); line-height: 1.2; white-space: nowrap; }
+.rec-col.today em, .rec-col.today span { color: var(--navy); font-weight: 600; }
+.rec-hist { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.rec-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+.rec-row .rm { min-width: 0; }
+.rec-row b { flex: none; color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* ---------- 撤回 / 轻提示 ---------- */
+.p-undo {
+  flex: none; width: 36px; height: 36px; border-radius: 12px; border: 0;
+  background: rgba(255, 255, 255, .12); color: #fff; font-size: 17px; line-height: 1;
+  display: grid; place-items: center; transition: background .15s, opacity .15s;
+}
+.p-undo:active { background: rgba(255, 255, 255, .24); }
+.p-undo[disabled] { opacity: .28; }
+.toast {
+  position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); z-index: 90;
+  transform: translate(-50%, -16px); opacity: 0; pointer-events: none;
+  max-width: 86vw; padding: 8px 16px; border-radius: 999px;
+  background: rgba(20, 22, 28, .88); color: #fffdf7; font-size: 13px; letter-spacing: .02em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .3); transition: opacity .2s ease, transform .2s ease;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+button, a { touch-action: manipulation; }
+
+/* ---------- 新题型：四选一（填空）/ 逐点核对（简答） ---------- */
+.q-opts { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+.q-opt {
+  display: flex; align-items: flex-start; gap: 10px; text-align: left; width: 100%;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 14px; padding: 11px 13px; color: #fff; font-size: 15.5px; line-height: 1.62;
+  transition: background .15s, border-color .15s, opacity .15s, transform .1s;
+}
+.q-opt:active { transform: scale(.99); }
+.q-opt b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .2); display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 2px; }
+.q-opt.ok { background: rgba(58, 168, 108, .3); border-color: rgba(150, 235, 185, .85); }
+.q-opt.ok b { background: #2f7a52; }
+.q-opt.bad { background: rgba(210, 78, 58, .3); border-color: rgba(255, 155, 140, .8); }
+.q-opt.bad b { background: #b23a2f; }
+.q-opt.dim { opacity: .45; }
+.q-opt.ok::after { content: "✓"; margin-left: auto; flex: none; font-weight: 700; color: #b9f0cc; padding-left: 6px; }
+.q-opt.bad::after { content: "✗"; margin-left: auto; flex: none; font-weight: 700; color: #ffb4ab; padding-left: 6px; }
+.q-verdict { margin-top: 14px; font-size: 15px; font-weight: 700; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; line-height: 1.6; }
+.q-verdict.ok { color: #8ff0b4; }
+.q-verdict.bad { color: #ffb4ab; }
+.q-verdict .qv-ans { font-weight: 600; }
+.qz-bar { flex: none; padding-bottom: 6px; }
+
+.pt-lead { margin: 0 0 10px; font-family: var(--kai); font-size: 16.5px; line-height: 1.8; color: #3a362e; }
+.pt-list { display: flex; flex-direction: column; gap: 8px; }
+.pt-item {
+  display: flex; align-items: flex-start; gap: 9px; width: 100%; text-align: left;
+  background: #fffdf7; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; color: #3a362e; font-family: var(--kai); font-size: 16px; line-height: 1.75;
+}
+.pt-item:active { background: #f6efdd; }
+.pt-item .pt-mark { flex: none; font-family: var(--serif); font-weight: 700; color: var(--seal); font-size: 17px; line-height: 1.6; }
+.pt-item:not(.open) .pt-body { color: var(--ink-3); font-family: var(--sans); font-size: 13.5px; letter-spacing: .04em; }
+.pt-item.open { background: #fff; box-shadow: inset 3px 0 0 var(--navy); }
+.pt-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.pt-tools span { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pt-tools button {
+  border: 1px solid var(--line); background: var(--card); color: var(--navy);
+  font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+}
+.pt-tools button:active { background: #f1e9d6; }
+
+@media (max-width: 480px) {
+  .home-inner { padding: calc(20px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom)); }
+  .book { padding: 18px 18px 16px; min-height: 158px; }
+  .book-title { font-size: 24px; }
+  .p-inner { padding-left: 14px; padding-right: 14px; }
+  .sheet { left: 10px; right: 10px; }
+  .sum-title { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 首页 ================= -->
+<div id="view-home" class="home">
+  <div class="home-inner">
+    <header class="h-top">
+      <div class="h-brand">
+        <span class="seal">习思</span>
+        <div>
+          <h1>作业答案背诵</h1>
+          <p>填空 58 题 · 简答 30 题</p>
+        </div>
+      </div>
+      <div class="h-today"><b id="h-today">0</b><span>今日已学</span></div>
+    </header>
+
+    <div class="book p-all" id="book">
+      <div class="book-wm" id="book-wm">填</div>
+      <div class="book-eyebrow">当前词书</div>
+      <div class="book-title" id="book-title"></div>
+      <div class="book-sub" id="book-sub"></div>
+      <div class="bp-bar"><i class="bp-m" id="bp-m"></i><i class="bp-l" id="bp-l"></i></div>
+      <div class="bp-legend">
+        <span><i class="dot m"></i>已掌握 <b id="cnt-m">0</b></span>
+        <span><i class="dot l"></i>学习中 <b id="cnt-l">0</b></span>
+        <span><i class="dot n"></i>未学 <b id="cnt-n">0</b></span>
+      </div>
+    </div>
+
+    <div class="pick">
+      <div class="seg" id="type-seg">
+        <button data-type="填空">填空题 <span class="cnt"></span></button>
+        <button data-type="简答">简答题 <span class="cnt"></span></button>
+      </div>
+      <div class="chips" id="scope-chips"></div>
+    </div>
+
+    <div id="resume-box" hidden></div>
+
+    <div class="h-actions">
+      <button class="act primary" id="btn-learn">
+        <span class="act-main">
+          <span class="act-title">学新词</span>
+          <span class="act-sub" id="sub-learn"></span>
+        </span>
+        <span class="act-arrow">›</span>
+      </button>
+      <button class="act ghost" id="btn-review">
+        <span class="act-main">
+          <span class="act-title">复习巩固</span>
+          <span class="act-sub" id="sub-review"></span>
+        </span>
+        <span class="act-arrow">›</span>
+      </button>
+      <button class="act ghost" id="btn-test">
+        <span class="act-main">
+          <span class="act-title">随机测试</span>
+          <span class="act-sub" id="sub-test"></span>
+        </span>
+        <span class="act-arrow">›</span>
+      </button>
+    </div>
+
+    <section class="rec" id="rec" hidden></section>
+
+    <p class="footnote" id="footnote"></p>
+  </div>
+</div>
+
+<!-- ================= 学习播放器 ================= -->
+<div id="player" class="player hidden">
+  <div class="glow left" id="glow-l"></div>
+  <div class="glow right" id="glow-r"></div>
+  <div class="wm" id="wm">一</div>
+  <div class="p-inner">
+    <div class="p-top">
+      <button class="p-back" id="p-exit" aria-label="返回">‹</button>
+      <div class="p-prog">
+        <div class="p-count"><b id="p-done">0</b> / <span id="p-total">10</span></div>
+        <div class="p-bar"><i id="p-fill"></i></div>
+      </div>
+      <button class="p-undo" id="p-undo" aria-label="撤回上一题" disabled>↩</button>
+      <div class="p-meta" id="p-meta">学新词</div>
+    </div>
+
+    <div class="p-card" id="p-card">
+      <div class="p-tags">
+        <span class="p-badge" id="p-badge"></span>
+        <span class="p-flag" id="p-flag"></span>
+      </div>
+      <div class="p-q" id="p-q"></div>
+      <div class="stamp yes" id="stamp-yes">认识</div>
+      <div class="stamp no" id="stamp-no">不认识</div>
+    </div>
+
+    <div class="p-reveal-wrap" id="p-reveal-wrap">
+      <div class="p-hint" id="p-hint">轻点屏幕查看答案</div>
+      <button class="p-reveal" id="p-reveal">查看答案</button>
+    </div>
+
+    <div class="qz-bar" id="qz-bar" hidden><button class="p-reveal" id="qz-next">下一题 ›</button></div>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet-scroll" id="sheet-scroll">
+        <span class="ans-label">答案</span>
+        <div class="ans" id="sheet-ans"></div>
+      </div>
+      <div class="sheet-actions" id="sheet-actions">
+        <button class="judge no" id="j-no"><span>不认识</span><small>左滑</small></button>
+        <button class="judge yes" id="j-yes"><span>认识</span><small>右滑</small></button>
+      </div>
+      <div class="sheet-test" id="sheet-test" hidden></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 本组小结 ================= -->
+<div id="summary" class="player sum hidden">
+  <div class="sum-inner">
+    <div class="sum-eyebrow" id="sum-eyebrow"></div>
+    <h2 class="sum-title" id="sum-title">本组完成</h2>
+    <p class="sum-sub" id="sum-sub"></p>
+    <div class="sum-stats">
+      <div class="ss"><b id="ss-total">0</b><span id="ss-l1">本组题数</span></div>
+      <div class="ss"><b id="ss-first">0</b><span id="ss-l2">一次记住</span></div>
+      <div class="ss"><b id="ss-weak">0</b><span id="ss-l3">需加强</span></div>
+    </div>
+    <div class="sum-weak" id="sum-weak"></div>
+    <div class="sum-actions" id="sum-actions"></div>
+  </div>
+</div>
+
+<!-- ================= 随机测试设置弹窗 ================= -->
+<div id="dialog-test" class="overlay" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [{"id":"1-j-1","paper":1,"type":"简答","no":"1","q":"简述“两个确立”的决定性意义。","a":"①坚强的领导核心和科学的理论指导是关乎党和国家前途命运、党和人民事业成败的根本性问题。②“两个确立”是确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位；③是党在新时代取得的重大政治成果，对新时代党和国家事业发展、推进中华民族伟大复兴历史进程具有决定性意义；④是新时代党和国家事业取得历史性成就、发生历史性变革的决定性因素，是应对一切不确定性的最大确定性、最大底气、最大保证。"},{"id":"1-j-2","paper":1,"type":"简答","no":"2","q":"简述习近平新时代中国特色社会主义思想的历史地位。","a":"①当代中国马克思主义、二十一世纪马克思主义；②中华文化和中国精神的时代精华；③实现了马克思主义中国化时代化新的飞跃；④是新时代党和国家事业发展的行动指南、根本遵循、科学指引、根本指针、精神旗帜。"},{"id":"1-j-3","paper":1,"type":"简答","no":"3","q":"怎样认识我国发展新的历史方位？","a":"中国特色社会主义进入新时代，是我国发展新的历史方位。①新时代是承前启后、继往开来、在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代，是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代，是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代，是全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代，是我国不断为人类作出更大贡献的时代；②意味着中华民族迎来从站起来、富起来到强起来的伟大飞跃；③意味着科学社会主义在二十一世纪的中国焕发出强大生机活力；④意味着中国特色社会主义道路、理论、制度、文化不断发展，拓展了发展中国家走向现代化的途径；⑤我国仍处于并将长期处于社会主义初级阶段，仍是世界最大发展中国家。"},{"id":"1-j-4","paper":1,"type":"简答","no":"4","q":"简述中国式现代化的中国特色。","a":"①人口规模巨大；②全体人民共同富裕（区别于西方现代化的显著标志）；③物质文明和精神文明相协调；④人与自然和谐共生；⑤走和平发展道路。"},{"id":"1-j-5","paper":1,"type":"简答","no":"5","q":"为什么说中国式现代化创造了人类文明新形态？","a":"①深深植根中华优秀传统文化；②体现科学社会主义先进本质；③借鉴吸收一切人类优秀文明成果；④代表人类文明进步的发展方向，是一种全新的人类文明形态；⑤打破“现代化=西方化”迷思，展现不同于西方现代化的新图景；⑥是对西方式现代化理论和实践的重大超越；⑦为发展中国家走向现代化提供全新选择。"},{"id":"1-j-6","paper":1,"type":"简答","no":"6","q":"如何理解“时代是出卷人，我们是答卷人，人民是阅卷人”？","a":"①时代是出卷人，我们是答卷人，人民是阅卷人。②党的执政水平和执政成效必须而且只能由人民来评判，人民是党的工作的最高裁决者和最终评判者；③要以人民满意不满意作为检验工作的最终评判标准，树立正确政绩观。"},{"id":"1-j-7","paper":1,"type":"简答","no":"7","q":"简述为什么人民民主是社会主义的生命？","a":"①人民民主是社会主义的生命，没有民主就没有社会主义，就没有社会主义的现代化，就没有中华民族伟大复兴；②国家一切权力属于人民；③人民民主是全面建设社会主义现代化国家的应有之义和内在要求；④发展全过程人民民主，保证人民当家作主。"},{"id":"1-j-8","paper":1,"type":"简答","no":"8","q":"如何健全人民当家作主的制度体系？","a":"①坚持和完善人民代表大会制度这一根本政治制度；②坚持和完善中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度；③全面发展协商民主；④积极发展基层民主；⑤巩固和发展最广泛的爱国统一战线。"},{"id":"1-j-9","paper":1,"type":"简答","no":"9","q":"如何理解“中国开放的大门只会越开越大”？","a":"①开放也是改革，开放带来进步，封闭必然落后；②中国开放的大门不会关闭，只会越开越大；③稳步扩大规则、规制、管理、标准等制度型开放；④推动共建“一带一路”高质量发展；⑤反对保护主义、单边制裁、“脱钩断链”。"},{"id":"1-j-10","paper":1,"type":"简答","no":"10","q":"加快构建新发展格局，应着力抓好哪些方面？","a":"①把扩大内需战略同深化供给侧结构性改革有机结合起来；②着力发展实体经济；③加快科技自立自强；④推动产业链供应链优化升级；⑤建设现代化产业体系。"},{"id":"1-f-1","paper":1,"type":"填空","no":"1","q":"习近平新时代中国特色社会主义思想的主要内容？","a":"十个明确、十四个坚持、十三个方面成就。"},{"id":"1-f-2","paper":1,"type":"填空","no":"2","q":"哪场会议通过了关于《中国共产党章程（修正案）》的决议，把习近平新时代中国特色社会主义思想写入党章。","a":"党的十九大。"},{"id":"1-f-3","paper":1,"type":"填空","no":"3","q":"中国特色社会主义最本质的特征是？","a":"中国共产党领导。"},{"id":"1-f-4","paper":1,"type":"填空","no":"4","q":"中国特色社会主义正成为（　）发展的旗帜，成为振兴世界社会主义的中流砥柱。","a":"二十一世纪科学社会主义。"},{"id":"1-f-5","paper":1,"type":"填空","no":"5","q":"什么是坚持和发展中国特色社会主义的行动指南？","a":"习近平新时代中国特色社会主义思想。"},{"id":"1-f-6","paper":1,"type":"填空","no":"6","q":"中国特色社会主义的本质要求和重要保障是什么？","a":"全面依法治国。"},{"id":"1-f-7","paper":1,"type":"填空","no":"7","q":"“四个全面”战略布局的内容，以及在“四个全面”中居于引领地位的是什么？","a":"“四个全面”战略布局：全面建设社会主义现代化国家、全面深化改革、全面依法治国、全面从严治党；全面建设社会主义现代化国家居于引领地位。"},{"id":"1-f-8","paper":1,"type":"填空","no":"8","q":"哪场会议首次把“小康”作为经济建设总的奋斗目标。","a":"党的十二大。"},{"id":"1-f-9","paper":1,"type":"填空","no":"9","q":"“两步走”战略的内容。","a":"从2020年到2035年基本实现社会主义现代化；从2035年到本世纪中叶把我国建成富强民主文明和谐美丽的社会主义现代化强国。"},{"id":"1-f-10","paper":1,"type":"填空","no":"10","q":"我国的根本领导制度是什么？","a":"党的领导制度。"},{"id":"1-f-11","paper":1,"type":"填空","no":"11","q":"党的宗旨是什么？","a":"全心全意为人民服务。"},{"id":"1-f-12","paper":1,"type":"填空","no":"12","q":"中国特色社会主义最本质的特征是？","a":"中国共产党领导。"},{"id":"1-f-13","paper":1,"type":"填空","no":"13","q":"习近平指出：“在国家治理体系的大棋局中，（　）是坐镇中军帐的‘帅’，车马炮各展其长，一盘棋大局分明。”","a":"党中央。"},{"id":"1-f-14","paper":1,"type":"填空","no":"14","q":"中国共产党的根本政治立场是什么？","a":"人民立场。"},{"id":"1-f-15","paper":1,"type":"填空","no":"15","q":"谁是党的工作的最高裁决者和最终评判者？","a":"人民。"},{"id":"1-f-16","paper":1,"type":"填空","no":"16","q":"（　）是我们党的生命线和根本工作路线。","a":"群众路线。"},{"id":"1-f-17","paper":1,"type":"填空","no":"17","q":"（　）是新时代坚持和发展中国特色社会主义的根本立场，是贯穿党治国理政全部活动的一条红线。","a":"坚持以人民为中心。"},{"id":"1-f-18","paper":1,"type":"填空","no":"18","q":"什么是共同富裕？","a":"共同富裕是全体人民共同富裕，是人民群众物质生活和精神生活都富裕，不是少数人的富裕，不是整齐划一的平均主义，不是同步富裕、同时富裕。"},{"id":"1-f-19","paper":1,"type":"填空","no":"19","q":"哪一场会议作出了全面深化改革的决定？","a":"党的十八届三中全会。"},{"id":"1-f-20","paper":1,"type":"填空","no":"20","q":"全面深化改革的总目标是什么？","a":"完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。"},{"id":"2-j-11","paper":2,"type":"简答","no":"11","q":"简述如何坚定不移地走中国特色社会主义政治发展道路。","a":"①坚持党的领导、人民当家作主、依法治国有机统一；②党的领导是根本保证，人民当家作主是社会主义民主政治的本质特征，依法治国是党领导人民治理国家的基本方式；③最根本的是坚持党的领导；④坚持和完善人民代表大会制度等根本政治制度、基本政治制度；⑤积极稳妥推进政治体制改革，不照搬别国模式。"},{"id":"2-j-12","paper":2,"type":"简答","no":"12","q":"简述全面依法治国必须坚持的原则。","a":"①坚持中国共产党的领导（党的领导是社会主义法治之魂，是我国法治同西方资本主义国家法治最大的区别）；②坚持以人民为中心；③坚持法律面前人人平等；④坚持依法治国和以德治国相结合；⑤坚持从中国实际出发。"},{"id":"2-j-13","paper":2,"type":"简答","no":"13","q":"全面依法治国的总目标是什么？中国特色社会主义法治体系包括哪些主要内容？","a":"①总目标：建设中国特色社会主义法治体系、建设社会主义法治国家；②法治体系包括：法律规范体系、法治实施体系、法治监督体系、法治保障体系、党内法规体系。"},{"id":"2-j-14","paper":2,"type":"简答","no":"14","q":"走中国特色社会主义法治道路必须坚持什么原则？","a":"①核心要义：坚持党的领导、坚持中国特色社会主义制度、贯彻中国特色社会主义法治理论。②必须坚持五项原则：坚持中国共产党的领导；③坚持以人民为中心；④坚持法律面前人人平等；⑤坚持依法治国和以德治国相结合；⑥坚持从中国实际出发。"},{"id":"2-j-15","paper":2,"type":"简答","no":"15","q":"推动形成绿色生产方式和生活方式，应重点抓好哪些方面？","a":"①加快产业结构、能源结构、交通运输结构调整优化；②推进各类资源节约集约利用；③积极稳妥推进碳达峰碳中和；④健全绿色发展保障体系；⑤把建设美丽中国转化为全体人民自觉行动。"},{"id":"2-j-16","paper":2,"type":"简答","no":"16","q":"为什么“生态兴则文明兴”？","a":"①自然是生命之母，人与自然是生命共同体；②生态环境变化直接影响文明兴衰演替；③生态兴则文明兴，生态衰则文明衰；④古今中外生态破坏导致文明衰落的教训深刻；⑤生态文明是工业文明发展到一定阶段的产物，是历史趋势；⑥我国环境容量有限、生态系统脆弱，必须走生产发展、生活富裕、生态良好的文明发展道路。"},{"id":"2-j-17","paper":2,"type":"简答","no":"17","q":"简述如何建设美丽中国。","a":"①加快形成绿色生产方式和生活方式；②坚持山水林田湖草沙一体化保护和系统治理；③用最严格制度最严密法治保护生态环境；④积极稳妥推进碳达峰碳中和；⑤坚持全民行动，把建设美丽中国转化为全体人民自觉行动。"},{"id":"2-j-18","paper":2,"type":"简答","no":"18","q":"为什么说勇于自我革命是中国共产党区别于其他政党的显著标志？","a":"勇于自我革命是中国共产党区别于其他政党的显著标志，也是我们党最大的优势、最鲜明的品格。原因：①党除了国家、民族、人民的利益，没有任何自己的特殊利益，这是勇气之源、底气所在；②有高度自信，从不讳疾忌医，敢于直面问题，勇于坚持真理、修正错误；③立志于中华民族千秋伟业，始终坚守初心使命，在革命性锻造中永葆青春活力。要求：同一切影响党的先进性、弱化党的纯洁性的问题作坚决斗争，实现自我净化、自我完善、自我革新、自我提高；外靠发展人民民主、接受人民监督，内靠全面从严治党、推进自我革命。"},{"id":"2-j-19","paper":2,"type":"简答","no":"19","q":"新发展理念的内涵、实践要求及意义。","a":"①内涵：创新是第一动力，协调是内在要求，绿色是必要条件和重要体现，开放是必由之路，共享是本质要求；②实践要求：完整、准确、全面贯彻，从根本宗旨、问题导向、忧患意识上把握；③意义：是系统理论体系，回答发展目的、动力、方式、路径，开拓政治经济学新境界，是指挥棒、红绿灯。"},{"id":"2-j-20","paper":2,"type":"简答","no":"20","q":"高质量发展在我国社会主义现代化建设全局中的重大战略意义。","a":"①为全面建设社会主义现代化国家提供更坚实的物质基础；②不断满足人民美好生活需要的重要保证；③维护国家长治久安的必然要求。高质量发展是全面建设社会主义现代化国家的首要任务，是体现新发展理念的发展。"},{"id":"2-f-21","paper":2,"type":"填空","no":"21","q":"新发展理念的科学内涵和实践要求是什么。","a":"创新、协调、绿色、开放、共享。创新是第一动力，协调是内在要求，绿色是必要条件和重要体现，开放是必由之路，共享是本质要求；必须完整、准确、全面贯彻，从根本宗旨、问题导向、忧患意识上把握。"},{"id":"2-f-22","paper":2,"type":"填空","no":"22","q":"教育的根本任务是什么。","a":"立德树人。"},{"id":"2-f-23","paper":2,"type":"填空","no":"23","q":"教育、科技、人才是全面建设社会主义现代化国家的（　）。","a":"基础性、战略性支撑。"},{"id":"2-f-24","paper":2,"type":"填空","no":"24","q":"谁提出“科学技术是第一生产力”？","a":"邓小平。"},{"id":"2-f-25","paper":2,"type":"填空","no":"25","q":"社会主义民主的实质是？","a":"人民当家作主。"},{"id":"2-f-26","paper":2,"type":"填空","no":"26","q":"我国的根本政治制度是？","a":"人民代表大会制度。"},{"id":"2-f-27","paper":2,"type":"填空","no":"27","q":"我们的法治同西方资本主义国家的法治最大的区别是什么。","a":"坚持党的领导。"},{"id":"2-f-28","paper":2,"type":"填空","no":"28","q":"全面推进依法治国的总抓手是？","a":"建设中国特色社会主义法治体系。"},{"id":"2-f-29","paper":2,"type":"填空","no":"29","q":"应对国家安全形势新变化新趋势的战略选择，全面贯彻落实总体国家安全观的重大举措是什么？","a":"构建统筹各领域安全的新安全格局。"},{"id":"2-f-30","paper":2,"type":"填空","no":"30","q":"总体国家安全观的宗旨是什么？","a":"以人民安全为宗旨。"},{"id":"2-f-31","paper":2,"type":"填空","no":"31","q":"（　）是国家安全的根本？","a":"政治安全。"},{"id":"2-f-32","paper":2,"type":"填空","no":"32","q":"优化国土空间开发布局，严守（　）、环境质量底线、资源利用上线三条红线。","a":"生态保护红线。"},{"id":"2-f-33","paper":2,"type":"填空","no":"33","q":"（　）是关乎国家发展稳定和社会长治久安的重大战略问题。","a":"国家安全。"},{"id":"2-f-34","paper":2,"type":"填空","no":"34","q":"党的十八大以来，以习近平同志为核心的党中央围绕新时代（　），深入进行理论探索和实践创造，形成习近平强军思想。","a":"建设一支什么样的强大人民军队、怎样建设强大人民军队。"},{"id":"2-f-35","paper":2,"type":"填空","no":"35","q":"“一国两制”的内涵，以及“一国”与“两制”的关系。","a":"“一国两制”内涵：在统一的国家之内，国家主体实行社会主义制度，个别地区依法实行资本主义制度；以宪法和基本法为基础，保持香港、澳门原有资本主义制度和生活方式不变、法律基本不变，特别行政区享有高度自治权。“一国”是实行“两制”的前提和基础，“两制”从属和派生于“一国”，并统一于“一国”之内。"},{"id":"2-f-36","paper":2,"type":"填空","no":"36","q":"“一国两制”的根本宗旨是？","a":"维护国家主权、安全、发展利益，保持香港、澳门长期繁荣稳定。"},{"id":"2-f-37","paper":2,"type":"填空","no":"37","q":"粤港澳大湾区建设是党中央立足全局和长远作出的重大决策，也是保持（　）长期繁荣稳定的重大举措。","a":"香港、澳门。"},{"id":"2-f-38","paper":2,"type":"填空","no":"38","q":"（　）是党领导人民实现祖国和平统一的一项重要制度，是国家的一项基本国策。","a":"“一国两制”。"},{"id":"2-f-39","paper":2,"type":"填空","no":"39","q":"新时代对外工作的总目标是（　）。","a":"推动构建人类命运共同体。"},{"id":"2-f-40","paper":2,"type":"填空","no":"40","q":"坚持以（　）为底线维护国家主权、安全、发展利益。","a":"国家核心利益。"},{"id":"3-j-1","paper":3,"type":"简答","no":"1","q":"什么是全过程人民民主，为什么说全过程人民民主是全链条、全方位、全覆盖的民主？","a":"①全过程人民民主是社会主义民主政治的本质属性，是最广泛、最真实、最管用的民主。②它实现过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志相统一。③全链条：民主选举、民主协商、民主决策、民主管理、民主监督环环相扣；④全方位：贯通国家政治生活和社会生活各层面各维度，五级人大；⑤全覆盖：涵盖国家各项事业各项工作，贯穿“五位一体”“四个全面”。"},{"id":"3-j-2","paper":3,"type":"简答","no":"2","q":"新时代应当如何担负起新的文化使命？","a":"新的文化使命：在新的起点上继续推动文化繁荣、建设文化强国、建设中华民族现代文明。举措：①坚守中华文化立场，坚定文化自信；②坚持马克思主义在意识形态领域指导地位；③培育和践行社会主义核心价值观；④传承发展中华优秀传统文化，推动创造性转化、创新性发展；⑤繁荣发展文化事业和文化产业；⑥提升国家文化软实力和中华文化影响力，讲好中国故事。"},{"id":"3-j-3","paper":3,"type":"简答","no":"3","q":"高质量发展的举措为文化强国建设提供了哪些支撑？","a":"①物质基础：为文化事业繁荣提供物质和技术保障；②科技支撑：实施国家文化数字化战略，培育新型文化业态；③人才支撑：教育、科技、人才一体推进，建设文化人才队伍；④制度保障：深化文化体制改革，健全现代文化产业体系和市场体系；⑤开放空间：推进高水平对外开放，深化文明交流互鉴；⑥需求牵引：满足人民高品质、多样化的精神文化需要。"},{"id":"3-j-4","paper":3,"type":"简答","no":"4","q":"如何理解以新发展理念引领高质量发展？","a":"高质量发展是体现新发展理念的发展，是创新成为第一动力、协调成为内生特点、绿色成为普遍形态、开放成为必由之路、共享成为根本目的的发展。①创新引领：坚持科技自立自强，建设现代化产业体系；②协调引领：促进城乡、区域协调和物质文明、精神文明相协调；③绿色引领：推动绿色低碳转型，积极稳妥推进碳达峰碳中和；④开放引领：稳步扩大制度型开放，推动共建“一带一路”高质量发展；⑤共享引领：在发展中保障和改善民生，促进共同富裕。必须完整、准确、全面贯彻新发展理念，统筹质的有效提升和量的合理增长，加快构建新发展格局。"},{"id":"3-j-5","paper":3,"type":"简答","no":"5","q":"如何理解以伟大建党精神为源头的中国共产党人精神谱系是中华民族的宝贵精神财富？","a":"①伟大建党精神：坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民。②以伟大建党精神为源头的中国共产党人精神谱系，是党带领人民战胜艰难险阻、取得伟大胜利的精神丰碑，是中华民族的宝贵精神财富；③集中体现党的坚定信念、根本宗旨、优良作风，凝聚艰苦奋斗、牺牲奉献、开拓进取的伟大品格；④已融入党、国家、民族、人民血脉和灵魂，是民族精神和时代精神的重要组成部分、社会主义核心价值观的丰富滋养、激励奋勇前进的强大精神动力。"},{"id":"3-j-6","paper":3,"type":"简答","no":"6","q":"文化繁荣兴盛对于实现中华民族伟大复兴的重要意义。","a":"①文化繁荣兴盛是实现中华民族伟大复兴的精神支撑；②是建设社会主义现代化强国的应有之义；③是满足人民日益增长的美好生活需要的内在要求；④是在世界文化激荡中站稳脚跟的前提基础。文化兴则国运兴，文化强则民族强。"},{"id":"3-j-7","paper":3,"type":"简答","no":"7","q":"论述新时代为什么要以保障和改善民生为重点加强社会建设，并谈谈新时代如何增进民生福祉。","a":"①原因：民生是人民幸福之基、社会和谐之本；增进民生福祉是坚持立党为公、执政为民的本质要求，是社会主义生产的根本目的，是全面建设社会主义现代化国家的应有之义。②发展是解决民生问题的“总钥匙”，民生是发展的“指南针”。③做法：坚持在发展中保障和改善民生；④坚守底线、突出重点、完善制度、引导预期；⑤尽力而为、量力而行；⑥人人尽责、人人享有；⑦完善分配制度，实施就业优先战略，健全社会保障体系，推进健康中国建设，加强和创新社会治理，扎实推进共同富裕。"},{"id":"3-j-8","paper":3,"type":"简答","no":"8","q":"保障和改善民生应重点从哪些方面着手？","a":"①完善分配制度，构建初次分配、再分配、第三次分配协调配套的制度体系；②实施就业优先战略，促进高质量充分就业；③健全覆盖全民、统筹城乡、公平统一、安全规范、可持续的多层次社会保障体系；④推进健康中国建设，把保障人民健康放在优先发展的战略位置。"},{"id":"3-j-9","paper":3,"type":"简答","no":"9","q":"如何更好地把发展成果转化为生活品质，不断满足人民日益增长的美好生活需要。","a":"①完善分配制度，让发展成果更多更公平惠及全体人民；②实施就业优先战略，促进高质量充分就业；③健全社会保障体系，织牢民生安全网；④推进健康中国建设，提高人民健康水平；⑤坚持在发展中保障和改善民生，尽力而为、量力而行，提高基本公共服务水平，增强均衡性和可及性，在共同奋斗中实现人民对美好生活的向往。"},{"id":"3-j-10","paper":3,"type":"简答","no":"10","q":"论述全面从严治党的重大意义？","a":"①全面建设社会主义现代化国家、全面推进中华民族伟大复兴，关键在党，关键在全面从严治党；②全面从严治党是新时代党的建设的鲜明主题，是党永葆生机活力、走好新的赶考之路的必由之路；③是新时代党的自我革命的伟大实践，开辟了百年大党自我革命新境界；④是应对“四大考验”“四种危险”、完成历史使命的必然要求；⑤党的十八大以来全面从严治党取得历史性、开创性成就；⑥为全面建设社会主义现代化国家、全面推进中华民族伟大复兴提供坚强政治保证。"},{"id":"3-f-1","paper":3,"type":"填空","no":"1","q":"新时代中国外交的基本原则是？","a":"坚持走和平发展道路。"},{"id":"3-f-2","paper":3,"type":"填空","no":"2","q":"构建人类命运共同体，就是要携手世界各国人民共同建设（　）的世界。","a":"持久和平、普遍安全、共同繁荣、开放包容、清洁美丽。"},{"id":"3-f-3","paper":3,"type":"填空","no":"3","q":"（　）是党的基础性建设。","a":"思想建设。"},{"id":"3-f-3b","paper":3,"type":"填空","no":"3补","q":"习近平新时代中国特色社会主义思想的主要内容以及世界观、方法论和贯穿其中的立场观点方法是什么？","a":"主要内容：十个明确、十四个坚持、十三个方面成就；世界观、方法论：六个必须坚持。"},{"id":"3-f-4","paper":3,"type":"填空","no":"4","q":"“六个必须坚持”的内容。","a":"必须坚持人民至上、必须坚持自信自立、必须坚持守正创新、必须坚持问题导向、必须坚持系统观念、必须坚持胸怀天下。"},{"id":"3-f-5","paper":3,"type":"填空","no":"5","q":"新时代我国社会主要矛盾的内涵及意义。","a":"人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。意义：反映了社会发展的客观实际，明确解决当代中国发展主要问题的根本着力点；反映了我国社会主义初级阶段不断变化的新特点，是作出新时代重大判断的基本依据；是关系全局的历史性变化，对党和国家工作提出新要求；没有改变我国社会主义初级阶段基本国情和最大发展中国家国际地位。"},{"id":"3-f-6","paper":3,"type":"填空","no":"6","q":"中国特色社会主义最本质的特征是中国共产党领导，这个最本质特征是在近代以来中国历史发展中形成的，是由（　）决定的。","a":"中国最广大人民根本利益和实现中华民族伟大复兴历史任务。"},{"id":"3-f-7","paper":3,"type":"填空","no":"7","q":"党的领导具有（　）的特点。","a":"全面、系统、整体。"},{"id":"3-f-8","paper":3,"type":"填空","no":"8","q":"党的群众路线的内涵及意义。","a":"一切为了群众，一切依靠群众，从群众中来，到群众中去，把党的正确主张变为群众的自觉行动。群众路线是党的生命线和根本工作路线，是党永葆青春活力和战斗力的重要传家宝。"},{"id":"3-f-9","paper":3,"type":"填空","no":"9","q":"全面深化改革开放必须坚持的正确方向包括哪些？","a":"坚持和改善党的全面领导、坚持和完善中国特色社会主义制度；坚持以人民为中心，促进社会公平正义、增进人民福祉；坚持有利于进一步解放思想、进一步解放和发展社会生产力、进一步解放和增强社会活力。"},{"id":"3-f-10","paper":3,"type":"填空","no":"10","q":"全面深化改革要坚持正确的方法论，包括（　）。","a":"增强改革的系统性、整体性、协同性；加强顶层设计和摸着石头过河相结合；统筹改革发展稳定；胆子要大、步子要稳；坚持重大改革于法有据。"},{"id":"3-f-11","paper":3,"type":"填空","no":"11","q":"全面深化改革开放，是一场全面、系统、整体的制度创新，要着眼于建立一整套更完备、更稳定、更管用的制度体系，包括哪些内容？","a":"社会主义基本经济制度；对外开放制度机制；人民当家作主制度体系；繁荣发展社会主义先进文化的制度；统筹城乡的民生保障制度和共建共治共享的社会治理制度；生态文明制度体系；党的领导和党的建设制度体系。"},{"id":"3-f-12","paper":3,"type":"填空","no":"12","q":"落实立德树人根本任务，必须解决好（　）的问题。","a":"培养什么人、怎样培养人、为谁培养人。"},{"id":"3-f-13","paper":3,"type":"填空","no":"13","q":"科教兴国战略、人才强国战略、创新驱动发展战略三者的内涵及关系。","a":"科教兴国战略：全面落实科学技术是第一生产力思想，坚持教育优先发展；人才强国战略：牢固树立人才资源是第一资源理念，建设人才强国；创新驱动发展战略：坚持创新是第一动力，把创新驱动落实到现代化建设全过程。三者相互融合、各有侧重，要加强统筹、有效联动、系统集成。"},{"id":"3-f-14","paper":3,"type":"填空","no":"14","q":"哪个战略是增强综合国力、满足人民群众美好生活需要的必然要求，是建设教育强国、科技强国、人才强国的重大举措？","a":"实施科教兴国战略、人才强国战略、创新驱动发展战略。"},{"id":"3-f-15","paper":3,"type":"填空","no":"15","q":"（　）是全面建成小康社会的底线任务，是必须抓紧抓好的第一民生工程。","a":"打赢脱贫攻坚战、消除绝对贫困。"},{"id":"3-f-16","paper":3,"type":"填空","no":"16","q":"党在新时代的强军目标是什么？","a":"建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队。"},{"id":"3-f-17","paper":3,"type":"填空","no":"17","q":"加快推进国防和军队现代化，要求（　）。","a":"深入贯彻习近平强军思想，坚持党对人民军队的绝对领导，全面推进政治建军、改革强军、科技强军、人才强军、依法治军，加快把人民军队建设成为世界一流军队。"}];
+const QMAP = new Map(QUESTIONS.map(q => [q.id, q]));
+const PAPER_NAME = { 1: '第一次作业', 2: '第二次作业', 3: '第三次作业' };
+const MODE_NAME = { learn: '学新词', review: '复习巩固' };
+const GROUP = 10;
+const STORE_KEY = 'xs-bk-v2';
+const LEGACY_KEY = 'xs-bk-v1';
+let store = null;
+let drag = null;
+let lastDragEnd = 0;
+
+const state = {
+  type: '填空',
+  scope: 'all',
+  mode: null,
+  session: null,
+  test: null,
+  testCount: null,
+  revealed: false,
+  summary: null,
+  pick: null,
+  pts: null,
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+/* ---------- 文本处理（纯函数） ---------- */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmtQ(q) {
+  return esc(q)
+    .replace(/（[\s\u3000]*）/g, '<span class="blank"></span>')
+    .replace(/\([\s\u3000]+\)/g, '<span class="blank"></span>');
+}
+function fmtA(a) {
+  let s = esc(a);
+  const kw = /(?<=[。；])(?=(?:原因|要求|做法|意义|举措|内涵|总目标|核心要义|实践要求|全链条|全方位|全覆盖|法治体系包括|补充)[：:])/;
+  s = s.split(kw).join('\u0001');
+  s = s.split(/(?=[①-⑩])/).join('\u0001');
+  return s.split('\u0001').map(x => x.trim()).filter(Boolean).map(x => `<p>${x}</p>`).join('');
+}
+/* ---------- 填空题新方式：四选一（自动判分） ---------- */
+const optCache = new Map();
+function strHash(s) {
+  let h = 7;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+function bigramsOf(s) {
+  const out = [];
+  for (let i = 0; i < s.length - 1; i++) out.push(s.slice(i, i + 2));
+  return out.length ? out : [s];
+}
+function simScore(a, b) {
+  const A = new Set(bigramsOf(a)), B = new Set(bigramsOf(b));
+  let hit = 0;
+  A.forEach(x => { if (B.has(x)) hit++; });
+  return (A.size + B.size) ? 2 * hit / (A.size + B.size) : 0;
+}
+function optionsFor(q) {
+  if (optCache.has(q.id)) return optCache.get(q.id);
+  const c = q.a.trim();
+  const cands = [];
+  for (const x of QUESTIONS) {
+    if (x.type !== '填空' || x.id === q.id) continue;
+    const t = x.a.trim();
+    if (t === c) continue;
+    const s = simScore(t, c) * 3
+      + (x.paper === q.paper ? 0.5 : 0)
+      + (Math.abs(t.length - c.length) <= Math.max(4, c.length * 0.5) ? 0.4 : 0);
+    cands.push({ t, s, id: x.id });
+  }
+  cands.sort((a, b) => (b.s - a.s) || (a.id < b.id ? -1 : 1));
+  const items = [];
+  const seen = new Set([c]);
+  for (const x of cands) {
+    if (items.length >= 3) break;
+    if (seen.has(x.t)) continue;
+    seen.add(x.t);
+    items.push({ text: x.t, ok: false });
+  }
+  items.push({ text: c, ok: true });
+  // 稳定打乱：选项顺序只跟题号绑定，撤回 / 重进都不变
+  let seed = strHash(q.id + '|opt') || 1;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  items.forEach((it, i) => { it.k = 'ABCD'[i]; });
+  const res = { items, ansKey: items.find(it => it.ok).k, answer: c };
+  optCache.set(q.id, res);
+  return res;
+}
+function optionsHtml(q, picked) {
+  const o = optionsFor(q);
+  return `<div class="q-opts">${o.items.map(it => {
+    let cls = 'q-opt';
+    if (picked) {
+      if (it.ok) cls += ' ok';
+      else if (it.k === picked) cls += ' bad';
+      else cls += ' dim';
+    }
+    return `<button class="${cls}" type="button" data-k="${it.k}"><b>${it.k}</b><span>${esc(it.text)}</span></button>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- 简答题新方式：要点拆分（逐点核对） ---------- */
+function parsePoints(a) {
+  const parts = String(a).split(/(?=[①-⑩])/).map(s => s.trim()).filter(Boolean);
+  let lead = '';
+  const pts = [];
+  parts.forEach(p => { if (/^[①-⑩]/.test(p)) pts.push(p); else lead += p; });
+  if (!pts.length) pts.push(String(a).trim());
+  return { lead, pts };
+}
+function pointsHtml(q, allOpen) {
+  const { lead, pts } = parsePoints(q.a);
+  if (allOpen || !state.pts || state.pts.id !== q.id || state.pts.open.length !== pts.length) {
+    state.pts = { id: q.id, open: pts.map(() => !!allOpen) };
+  }
+  const st = state.pts;
+  const opened = st.open.filter(Boolean).length;
+  const list = pts.map((p, i) => {
+    const open = !!st.open[i];
+    return `<button class="pt-item${open ? ' open' : ''}" type="button" data-pt="${i}"><span class="pt-mark">${p.charAt(0)}</span><span class="pt-body">${open ? esc(p.slice(1).trim()) : '点开核对这一条'}</span></button>`;
+  }).join('');
+  const tools = allOpen ? '' : `<div class="pt-tools"><span>已核对 ${opened} / ${pts.length}</span><button type="button" data-ptall="1">${opened === pts.length ? '全部收起' : '全部展开'}</button></div>`;
+  return (lead ? `<p class="pt-lead">${esc(lead)}</p>` : '') + `<div class="pt-list">${list}</div>` + tools;
+}
+
+/* ---------- 存档 ---------- */
+function defaultStore() {
+  return {
+    pref: { type: '填空', scope: 'all' },
+    cards: {},
+    today: { date: '', count: 0 },
+    streak: { last: '', days: 0 },
+    lastTest: {},
+    daily: {},
+    total: 0,
+    history: [],
+    session: null,
+    test: null,
+  };
+}
+function loadStore() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) {}
+  if (!s) {
+    s = defaultStore();
+    try {
+      const old = JSON.parse(localStorage.getItem(LEGACY_KEY));
+      if (old) {
+        if (old.pref) Object.assign(s.pref, old.pref);
+        const viewed = new Set(Object.values(old.viewed || {}).flat());
+        const mastered = new Set(Object.values(old.mastered || {}).flat());
+        viewed.forEach(id => { if (QMAP.has(id)) s.cards[id] = 1; });
+        mastered.forEach(id => { if (QMAP.has(id)) s.cards[id] = 2; });
+      }
+    } catch (e) {}
+    return s;
+  }
+  const d = defaultStore();
+  return {
+    pref: Object.assign(d.pref, s.pref || {}),
+    cards: s.cards || {},
+    today: Object.assign(d.today, s.today || {}),
+    streak: Object.assign(d.streak, s.streak || {}),
+    lastTest: s.lastTest || {},
+    daily: s.daily || {},
+    total: s.total || 0,
+    history: Array.isArray(s.history) ? s.history : [],
+    session: s.session || null,
+    test: s.test || null,
+  };
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+function dayStr(offset = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function ensureToday() {
+  const t = dayStr(0);
+  if (store.today.date !== t) {
+    store.today = { date: t, count: 0 };
+    saveStore();
+  }
+  return store.today;
+}
+function addToday(k) {
+  bumpToday(k);
+  saveStore();
+}
+function bumpToday(k) {
+  const t = ensureToday();
+  t.count += k;
+  const today = dayStr(0);
+  store.daily[today] = (store.daily[today] || 0) + k;
+  store.total = (store.total || 0) + k;
+  const keys = Object.keys(store.daily);
+  if (keys.length > 40) {
+    keys.sort();
+    for (let i = 0; i < keys.length - 40; i++) delete store.daily[keys[i]];
+  }
+  if (store.streak.last !== today) {
+    store.streak.days = store.streak.last === dayStr(-1) ? (store.streak.days || 0) + 1 : 1;
+    store.streak.last = today;
+  }
+}
+
+/* ---------- 题卡状态：0 未学 / 1 学习中 / 2 已掌握 ---------- */
+function deckFor(type, scope) {
+  return QUESTIONS.filter(q => q.type === type && (scope === 'all' || String(q.paper) === String(scope)));
+}
+function statusOf(id) { return store.cards[id] || 0; }
+function setStatus(id, s) {
+  writeStatus(id, s);
+  saveStore();
+}
+function writeStatus(id, s) {
+  if (s === 0) delete store.cards[id]; else store.cards[id] = s;
+}
+function deckStats(deck) {
+  let master = 0, learning = 0;
+  for (const q of deck) {
+    const s = statusOf(q.id);
+    if (s === 2) master++; else if (s === 1) learning++;
+  }
+  return { total: deck.length, master, learning, fresh: deck.length - master - learning };
+}
+function themeFor(id) {
+  let h = 7;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return h % 4;
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function setGlow(p) {
+  $('#glow-l').style.opacity = p < 0 ? Math.min(1, -p) : 0;
+  $('#glow-r').style.opacity = p > 0 ? Math.min(1, p) : 0;
+}
+
+/* ---------- 轻提示 ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+/* ---------- 会话快照：暂停 / 续学 ---------- */
+let undoStack = [];
+function snapshotSession(s) {
+  return {
+    mode: state.mode, type: state.type, scope: state.scope,
+    total: s.total, queue: s.queue.map(e => ({ id: e.id, pass: e.pass })),
+    completed: s.completed, firstTry: s.firstTry,
+    needWork: s.needWork.slice(), missCount: Object.assign({}, s.missCount),
+    deckMasteredBefore: s.deckMasteredBefore,
+  };
+}
+function sessionFromSnap(s) {
+  return {
+    total: s.total, queue: s.queue.map(e => ({ id: e.id, pass: e.pass })),
+    completed: s.completed, firstTry: s.firstTry,
+    needWork: (s.needWork || []).slice(), missCount: Object.assign({}, s.missCount || {}),
+    deckMasteredBefore: s.deckMasteredBefore, animating: false,
+  };
+}
+function persistSession() {
+  if (state.session) {
+    const snap = snapshotSession(state.session);
+    snap.ts = Date.now();
+    store.session = snap;
+  }
+  saveStore();
+}
+function validSession(s) {
+  if (!s || !Array.isArray(s.queue) || !s.queue.length) return false;
+  if (s.mode !== 'learn' && s.mode !== 'review') return false;
+  if (s.type !== '填空' && s.type !== '简答') return false;
+  if (!['all', '1', '2', '3'].includes(String(s.scope))) return false;
+  return s.queue.every(e => e && QMAP.has(e.id));
+}
+function resumeSession(s) {
+  const snap = s || store.session;
+  if (!validSession(snap)) return false;
+  state.type = snap.type; state.scope = String(snap.scope); state.mode = snap.mode;
+  store.pref.type = state.type; store.pref.scope = state.scope;
+  state.test = null; state.summary = null; state.revealed = false;
+  state.session = sessionFromSnap(snap);
+  state.session.ts = snap.ts || Date.now();
+  $('#summary').classList.add('hidden');
+  $('#player').classList.remove('hidden', 'revealed');
+  renderCard();
+  return true;
+}
+function persistTest() {
+  if (state.test) {
+    const t = state.test;
+    store.test = {
+      deck: t.deck.map(q => q.id), idx: t.idx, total: t.total,
+      records: t.records.slice(), testCount: state.testCount,
+      type: state.type, scope: state.scope, ts: Date.now(),
+    };
+  }
+  saveStore();
+}
+function validTest(t) {
+  if (!t || !Array.isArray(t.deck) || !t.deck.length) return false;
+  if (!(t.idx >= 0 && t.idx < t.deck.length)) return false;
+  if (!Array.isArray(t.records)) return false;
+  if (t.type !== '填空' && t.type !== '简答') return false;
+  return t.deck.every(id => QMAP.has(id));
+}
+function resumeTest(t) {
+  const snap = t || store.test;
+  if (!validTest(snap)) return false;
+  state.type = snap.type; state.scope = String(snap.scope); state.mode = 'test';
+  store.pref.type = state.type; store.pref.scope = state.scope;
+  state.session = null; state.summary = null; state.revealed = false;
+  state.testCount = snap.testCount || Math.min(10, snap.deck.length);
+  state.test = {
+    deck: snap.deck.map(id => QMAP.get(id)), idx: snap.idx, total: snap.total || snap.deck.length,
+    records: snap.records.slice(), animating: false, ts: snap.ts || Date.now(),
+  };
+  $('#summary').classList.add('hidden');
+  $('#player').classList.remove('hidden', 'revealed');
+  renderTestCard();
+  return true;
+}
+function dropPaused(which) {
+  if (which === 'session') { store.session = null; state.session = null; }
+  else if (which === 'test') { store.test = null; state.test = null; }
+  else { store.session = null; store.test = null; state.session = null; state.test = null; }
+  saveStore();
+  $('#player').classList.add('hidden');
+  $('#player').classList.remove('revealed');
+  renderHome();
+}
+function pausedItems() {
+  const out = [];
+  if (validSession(store.session)) {
+    const s = store.session;
+    out.push({
+      kind: 'session', ts: s.ts || 0,
+      title: (s.mode === 'learn' ? '继续学新词' : '继续复习巩固'),
+      sub: `剩 ${s.queue.length} / ${s.total} 题 · ${s.type}${String(s.scope) === 'all' ? ' · 全部' : ' · ' + PAPER_NAME[s.scope]}`,
+    });
+  }
+  if (validTest(store.test)) {
+    const t = store.test;
+    out.push({
+      kind: 'test', ts: t.ts || 0,
+      title: '继续随机测试',
+      sub: `第 ${t.idx + 1} / ${t.deck.length} 题 · ${t.type}${String(t.scope) === 'all' ? '' : ' · ' + PAPER_NAME[t.scope]}`,
+    });
+  }
+  out.sort((a, b) => b.ts - a.ts);
+  return out;
+}
+function renderResume() {
+  const box = $('#resume-box');
+  if (!box) return;
+  const items = pausedItems();
+  if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = items.map(it => `
+    <div class="resume-row">
+      <button class="resume-main" data-resume="${it.kind}">
+        <span class="rb-ico">▶</span>
+        <span class="rb-txt"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></span>
+        <span class="rb-go">继续 ›</span>
+      </button>
+      <button class="resume-drop" data-drop="${it.kind}" aria-label="放弃">✕</button>
+    </div>`).join('');
+  box.querySelectorAll('[data-resume]').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.resume;
+      if (k === 'session' && resumeSession()) toast('已接着上次的进度');
+      else if (k === 'test' && resumeTest()) toast('已接着上次的测试');
+    };
+  });
+  box.querySelectorAll('[data-drop]').forEach(b => {
+    b.onclick = () => { dropPaused(b.dataset.drop); toast('已放弃上次的进度'); };
+  });
+}
+function restorePaused() {
+  const cands = [];
+  if (validSession(store.session)) cands.push({ ts: store.session.ts || 0, kind: 'session' });
+  if (validTest(store.test)) cands.push({ ts: store.test.ts || 0, kind: 'test' });
+  if (!cands.length) {
+    if (store.session) { store.session = null; saveStore(); }
+    if (store.test) { store.test = null; saveStore(); }
+    return false;
+  }
+  cands.sort((a, b) => b.ts - a.ts);
+  if (cands[0].kind === 'session') {
+    if (resumeSession()) {
+      toast('已接着上次的进度 · 第 ' + (state.session.completed + 1) + ' / ' + state.session.total + ' 题');
+      return true;
+    }
+  } else if (resumeTest()) {
+    toast('已接着上次的测试 · 第 ' + (state.test.idx + 1) + ' / ' + state.test.total + ' 题');
+    return true;
+  }
+  return false;
+}
+
+/* ---------- 撤回上一题 ---------- */
+function pushUndo(kind) {
+  const snap = {
+    kind,
+    store: JSON.stringify(store),
+    mode: state.mode, type: state.type, scope: state.scope,
+    session: state.session ? JSON.stringify(snapshotSession(state.session)) : null,
+    test: state.test ? JSON.stringify({ deck: state.test.deck.map(q => q.id), idx: state.test.idx, total: state.test.total, records: state.test.records, testCount: state.testCount, ts: state.test.ts || Date.now() }) : null,
+  };
+  undoStack.push(snap);
+  if (undoStack.length > 20) undoStack.shift();
+  syncUndoBtn();
+}
+function syncUndoBtn() {
+  const b = $('#p-undo');
+  if (b) b.disabled = undoStack.length === 0;
+}
+function clearUndo() {
+  undoStack = [];
+  syncUndoBtn();
+}
+function undoLast() {
+  if (!undoStack.length) return;
+  const snap = undoStack.pop();
+  store = JSON.parse(snap.store);
+  state.mode = snap.mode; state.type = snap.type; state.scope = snap.scope;
+  state.summary = null; state.revealed = false;
+  $('#summary').classList.add('hidden');
+  if (snap.kind === 'session' && snap.session) {
+    state.session = sessionFromSnap(JSON.parse(snap.session));
+    state.test = null;
+    $('#player').classList.remove('hidden', 'revealed');
+    renderCard();
+    persistSession();
+  } else if (snap.kind === 'test' && snap.test) {
+    const t = JSON.parse(snap.test);
+    state.testCount = t.testCount;
+    state.test = { deck: t.deck.map(id => QMAP.get(id)), idx: t.idx, total: t.total, records: t.records, animating: false, ts: t.ts };
+    state.session = null;
+    $('#player').classList.remove('hidden', 'revealed');
+    renderTestCard();
+    persistTest();
+  }
+  setGlow(0);
+  syncUndoBtn();
+  toast('已撤回上一题');
+}
+
+/* ---------- 学习记录 ---------- */
+function fmtHist(h) {
+  const d = new Date(h.t || Date.now());
+  const md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const modeName = h.mode === 'test' ? '随机测试' : (MODE_NAME[h.mode] || '');
+  let body;
+  if (h.mode === 'test') body = `答对 ${h.correct}/${h.n} · ${h.pct}%`;
+  else body = `${h.n} 题 · 一次记住 ${h.first} · 新掌握 ${h.delta > 0 ? '+' + h.delta : 0}`;
+  return `${md} · ${h.type} · ${modeName} · ${body}`;
+}
+function renderRec() {
+  const el = $('#rec');
+  if (!el) return;
+  const todayS = dayStr(0);
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const ds = dayStr(-i);
+    const n = store.daily[ds] || 0;
+    const wd = new Date(ds + 'T00:00:00').getDay();
+    days.push({ n, label: i === 0 ? '今天' : '周' + '日一二三四五六'.charAt(wd), today: i === 0 });
+  }
+  const max = Math.max(1, ...days.map(d => d.n));
+  const alive = store.streak.last === todayS || store.streak.last === dayStr(-1);
+  const streakDays = alive ? (store.streak.days || 0) : 0;
+  const total = store.total || 0;
+  const hist = (store.history || []).slice(-3).reverse();
+  el.hidden = false;
+  el.innerHTML = `
+    <div class="rec-head"><b>学习记录</b><span>${streakDays ? `已连续 ${streakDays} 天 · ` : ''}累计已学 ${total} 题次</span></div>
+    <div class="rec-bars">${days.map(d => `<div class="rec-col${d.today ? ' today' : ''}"><span class="rb-slot"><i style="height:${d.n ? Math.max(10, Math.round(d.n / max * 100)) : 0}%"></i></span><em>${d.n || ''}</em><span>${d.label}</span></div>`).join('')}</div>
+    ${hist.length ? `<div class="rec-hist">${hist.map(h => `<div class="rec-row"><span class="rm">${esc(fmtHist(h))}</span></div>`).join('')}</div>` : ''}`;
+}
+
+/* ---------- 首页 ---------- */
+function renderHome() {
+  const type = store.pref.type === '简答' ? '简答' : '填空';
+  const scope = ['all', '1', '2', '3'].includes(String(store.pref.scope)) ? String(store.pref.scope) : 'all';
+  store.pref.type = type;
+  store.pref.scope = scope;
+  state.type = type;
+  state.scope = scope;
+
+  $$('#type-seg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.type === type);
+    b.querySelector('.cnt').textContent = QUESTIONS.filter(q => q.type === b.dataset.type).length;
+  });
+  const chips = [
+    { v: 'all', label: '全部' },
+    { v: '1', label: '第一次作业' },
+    { v: '2', label: '第二次作业' },
+    { v: '3', label: '第三次作业' },
+  ];
+  $('#scope-chips').innerHTML = chips.map(c => {
+    const n = deckFor(type, c.v).length;
+    return `<button data-scope="${c.v}" class="${scope === c.v ? 'on' : ''}">${c.label}<span class="cnt">${n}</span></button>`;
+  }).join('');
+
+  const deck = deckFor(type, scope);
+  const st = deckStats(deck);
+  $('#book').className = 'book p-' + scope;
+  $('#book-wm').textContent = type === '填空' ? '填' : '简';
+  $('#book-title').textContent = `${type}题 · ${scope === 'all' ? '全部' : PAPER_NAME[scope]}`;
+  const pct = st.total ? Math.round(st.master / st.total * 100) : 0;
+  $('#book-sub').textContent = `共 ${st.total} 题 · 已掌握 ${pct}%`;
+  $('#bp-m').style.width = (st.master / st.total * 100).toFixed(2) + '%';
+  $('#bp-l').style.width = (st.learning / st.total * 100).toFixed(2) + '%';
+  $('#cnt-m').textContent = st.master;
+  $('#cnt-l').textContent = st.learning;
+  $('#cnt-n').textContent = st.fresh;
+
+  const today = ensureToday();
+  $('#h-today').textContent = today.count;
+  $('#footnote').textContent = '学习进度已自动保存 · 可离线使用';
+
+  const pausedSame = validSession(store.session) && store.session.type === state.type && String(store.session.scope) === state.scope ? store.session : null;
+  const pausedLearn = pausedSame && pausedSame.mode === 'learn' ? pausedSame : null;
+  const pausedReview = pausedSame && pausedSame.mode === 'review' ? pausedSame : null;
+
+  const learnBtn = $('#btn-learn');
+  learnBtn.disabled = st.fresh === 0 && !pausedLearn;
+  $('#sub-learn').textContent = pausedLearn
+    ? `已暂停 · 剩 ${pausedLearn.queue.length} / ${pausedLearn.total} 题 · 点此接着学`
+    : (st.fresh > 0
+      ? `剩余未学 ${st.fresh} 题 · 每组 ${Math.min(GROUP, st.fresh)} 题`
+      : '新题已全部学完，去复习巩固吧');
+
+  const due = st.learning + st.master;
+  const reviewBtn = $('#btn-review');
+  reviewBtn.disabled = due === 0 && !pausedReview;
+  $('#sub-review').textContent = pausedReview
+    ? `已暂停 · 剩 ${pausedReview.queue.length} / ${pausedReview.total} 题 · 点此接着复习`
+    : (due > 0
+      ? `待复习 ${due} 题（学习中 ${st.learning} · 已掌握 ${st.master}）`
+      : '还没有学过的题，先学新词吧');
+
+  const lt = store.lastTest[type];
+  const pausedTest = validTest(store.test) && store.test.type === state.type && String(store.test.scope) === state.scope ? store.test : null;
+  $('#sub-test').textContent = (pausedTest
+    ? `已暂停 · 第 ${pausedTest.idx + 1} / ${pausedTest.deck.length} 题 · 点此继续`
+    : (type === '填空' ? '随机抽题 · 四选一，自动判分' : '随机抽题 · 先背要点再自评')) + (lt ? ` · 上次 ${lt.score}/${lt.total}` : '');
+
+  renderResume();
+  renderRec();
+}
+
+/* ---------- 学习会话 ---------- */
+function startSession(mode) {
+  // 同一词书、同一模式有暂停的进度 → 直接接着上次继续
+  if (validSession(store.session)) {
+    const ps = store.session;
+    if (ps.mode === mode && ps.type === state.type && String(ps.scope) === state.scope) {
+      if (resumeSession(ps)) {
+        toast('已接着上次的进度 · 剩 ' + ps.queue.length + ' 题');
+        window.scrollTo(0, 0);
+        return;
+      }
+    }
+  }
+  const deck = deckFor(state.type, state.scope);
+  let cards;
+  if (mode === 'learn') {
+    cards = deck.filter(q => statusOf(q.id) === 0).slice(0, GROUP);
+  } else {
+    const learning = deck.filter(q => statusOf(q.id) === 1);
+    const mastered = deck.filter(q => statusOf(q.id) === 2);
+    cards = learning.concat(mastered).slice(0, GROUP);
+  }
+  if (!cards.length) { renderHome(); return; }
+
+  state.mode = mode;
+  state.test = null;
+  state.revealed = false;
+  state.summary = null;
+  state.session = {
+    total: cards.length,
+    queue: cards.map(q => ({ id: q.id, pass: 1 })),
+    completed: 0,
+    firstTry: 0,
+    needWork: [],
+    missCount: {},
+    deckMasteredBefore: deckStats(deck).master,
+    animating: false,
+  };
+  clearUndo();
+  persistSession();
+  $('#summary').classList.add('hidden');
+  $('#player').classList.remove('hidden', 'revealed');
+  renderCard();
+  window.scrollTo(0, 0);
+}
+
+function renderCard() {
+  const s = state.session;
+  const entry = s.queue[0];
+  const q = QMAP.get(entry.id);
+  const player = $('#player');
+  player.classList.remove('t0', 't1', 't2', 't3', 'revealed');
+  player.classList.add('t' + themeFor(q.id));
+  state.revealed = false;
+  setGlow(0);
+
+  $('#wm').textContent = ['一', '二', '三'][q.paper - 1];
+  $('#p-badge').textContent = `${PAPER_NAME[q.paper]} · ${q.type} ${q.no}`;
+
+  const st = statusOf(q.id);
+  const flag = $('#p-flag');
+  let text, cls;
+  if (entry.pass > 1) { text = '再巩固'; cls = 'again'; }
+  else if (state.mode === 'learn') { text = '新题'; cls = 'new'; }
+  else if (st === 1) { text = '学习中'; cls = 'learn'; }
+  else { text = '已掌握'; cls = 'mastered'; }
+  flag.textContent = text;
+  flag.className = 'p-flag ' + cls;
+
+  const isFill = q.type === '填空';
+  state.pick = null;
+  $('#qz-bar').hidden = true;
+  if (isFill) {
+    // 填空：四选一，点选项自动判分
+    $('#p-q').innerHTML = fmtQ(q.q) + optionsHtml(q, null);
+    $('#p-reveal-wrap').hidden = true;
+    $('#sheet-ans').innerHTML = '';
+  } else {
+    // 简答：先在脑中背，再逐点核对，然后自评
+    state.pts = null;
+    $('#p-q').innerHTML = fmtQ(q.q);
+    $('#sheet-ans').innerHTML = pointsHtml(q, false);
+    $('#p-reveal-wrap').hidden = false;
+    $('#p-hint').textContent = '轻点屏幕查看要点';
+    $('#p-reveal').textContent = '查看要点';
+    $('#stamp-yes').textContent = '背全了';
+    $('#stamp-no').textContent = '没背全';
+    $('#j-yes').querySelector('span').textContent = '背全了';
+    $('#j-no').querySelector('span').textContent = '没背全';
+  }
+  $('#sheet-scroll').scrollTop = 0;
+  $('#p-done').textContent = s.completed;
+  $('#p-total').textContent = s.total;
+  $('#p-fill').style.width = (s.completed / s.total * 100).toFixed(1) + '%';
+  $('#p-meta').textContent = MODE_NAME[state.mode];
+
+  $('#sheet-actions').hidden = isFill;
+  $('#sheet-test').hidden = true;
+  $('#sheet-test').innerHTML = '';
+
+  const el = $('#p-card');
+  el.scrollTop = 0;
+  el.style.transition = '';
+  el.style.transform = '';
+  el.style.opacity = '';
+  el.classList.remove('want-yes', 'want-no', 'card-in');
+  void el.offsetWidth;
+  el.classList.add('card-in');
+}
+
+function syncSheetSpace() {
+  const player = $('#player');
+  if (!player.classList.contains('revealed')) return;
+  const h = $('#sheet').offsetHeight;
+  if (h > 0) player.style.setProperty('--sheet-h', h + 'px');
+}
+window.addEventListener('resize', syncSheetSpace);
+
+function reveal() {
+  if (state.type === '填空') return;
+  if (state.revealed) return;
+  if (state.session && state.session.animating) return;
+  if (!state.session && !state.test) return;
+  state.revealed = true;
+  $('#player').classList.add('revealed');
+  $('#sheet-scroll').scrollTop = 0;
+  if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+  if (state.test) renderTestGrade();
+  syncSheetSpace();
+}
+
+/* ---------- 填空四选一：作答 / 下一题 ---------- */
+function pickOption(k) {
+  if (state.type !== '填空' || state.pick) return;
+  const t = state.test, s = state.session;
+  if (!t && !s) return;
+  const q = t ? t.deck[t.idx] : QMAP.get(s.queue[0].id);
+  const o = optionsFor(q);
+  const ok = k === o.ansKey;
+  state.pick = { k, ok };
+  $('#p-q').innerHTML = fmtQ(q.q) + optionsHtml(q, k)
+    + `<div class="q-verdict ${ok ? 'ok' : 'bad'}">` + (ok
+      ? '<span>✓ 回答正确</span>'
+      : '<span>✗ 回答错误 · 正确答案：</span><span class="qv-ans">' + esc(o.answer) + '</span>') + '</div>';
+  const last = t ? t.idx === t.deck.length - 1 : s.queue.length === 1;
+  $('#qz-next').textContent = t ? (last ? '查看结果' : '下一题 ›') : (ok ? (last ? '完成本轮' : '下一题 ›') : '继续 ›');
+  $('#qz-bar').hidden = false;
+  if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+}
+function qzAdvance() {
+  const r = state.pick;
+  if (!r) return;
+  state.pick = null;
+  $('#qz-bar').hidden = true;
+  if (state.test) testGrade(r.ok); else judge(r.ok);
+}
+
+function fly(recognized) {
+  if (!state.revealed) return;
+  const s = state.session;
+  if (s) {
+    if (s.animating) return;
+    s.animating = true;
+  } else if (state.test) {
+    if (state.test.animating) return;
+    state.test.animating = true;
+  } else return;
+  if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+  const el = $('#p-card');
+  el.classList.toggle('want-yes', recognized);
+  el.classList.toggle('want-no', !recognized);
+  el.style.transition = 'transform .22s ease-in, opacity .22s ease-in';
+  el.style.transform = recognized ? 'translateX(115%) rotate(12deg)' : 'translateX(-115%) rotate(-12deg)';
+  el.style.opacity = '0';
+  setGlow(recognized ? 0.9 : -0.9);
+  setTimeout(() => {
+    setGlow(0);
+    el.classList.remove('want-yes', 'want-no');
+    el.style.transition = '';
+    el.style.transform = '';
+    el.style.opacity = '';
+    if (s) {
+      s.animating = false;
+      judge(recognized);
+    } else if (state.test) {
+      state.test.animating = false;
+      testGrade(recognized);
+    }
+  }, 215);
+}
+
+function judge(recognized) {
+  const s = state.session;
+  if (!s) return;
+  pushUndo('session');
+  const entry = s.queue[0];
+  const id = entry.id;
+  const cur = statusOf(id);
+
+  if (recognized) {
+    if (state.mode === 'learn') {
+      writeStatus(id, 1);
+    } else if (cur === 1 && entry.pass === 1) {
+      writeStatus(id, 2);
+    }
+    s.queue.shift();
+    s.completed++;
+    if (entry.pass === 1) s.firstTry++;
+    bumpToday(1);
+  } else {
+    if (cur === 2) writeStatus(id, 1);
+    if (!s.missCount[id]) { s.missCount[id] = 0; s.needWork.push(id); }
+    s.missCount[id]++;
+    s.queue.shift();
+    const at = Math.min(3, s.queue.length);
+    s.queue.splice(at, 0, { id, pass: entry.pass + 1 });
+  }
+
+  if (s.queue.length === 0) finishSession();
+  else { persistSession(); renderCard(); }
+}
+
+function finishSession() {
+  const s = state.session;
+  const deck = deckFor(state.type, state.scope);
+  const delta = deckStats(deck).master - s.deckMasteredBefore;
+  state.summary = {
+    mode: state.mode,
+    n: s.total,
+    first: s.firstTry,
+    weak: s.needWork.length,
+    weakIds: s.needWork.slice(),
+    delta,
+  };
+  store.session = null;
+  store.history = (store.history || []).concat([{
+    t: Date.now(), mode: state.mode, type: state.type, scope: state.scope,
+    n: s.total, first: s.firstTry, weak: s.needWork.length, delta,
+  }]).slice(-30);
+  saveStore();
+  state.session = null;
+  state.revealed = false;
+  setGlow(0);
+  $('#player').classList.add('hidden');
+  $('#player').classList.remove('revealed');
+  renderSummary();
+}
+
+function weakItemHtml(q, extra) {
+  return `<details class="weak-item">
+    <summary><span class="w-badge">${PAPER_NAME[q.paper]} · ${q.type} ${q.no}</span><span class="w-q">${fmtQ(q.q)}</span></summary>
+    <div class="w-a">${extra || ''}<div class="ans">${fmtA(q.a)}</div></div>
+  </details>`;
+}
+
+function renderSummary() {
+  const d = state.summary;
+  const sum = $('#summary');
+  sum.classList.remove('hidden');
+  const scopeName = state.scope === 'all' ? '全部' : PAPER_NAME[state.scope];
+  const modeName = d.mode === 'test' ? '随机测试' : MODE_NAME[d.mode];
+  $('#sum-eyebrow').textContent = `${modeName} · ${state.type} · ${scopeName}`;
+  const acts = [];
+
+  if (d.mode === 'test') {
+    $('#sum-title').textContent = '测试完成';
+    $('#ss-l1').textContent = '本组题数';
+    $('#ss-l2').textContent = '答对';
+    $('#ss-l3').textContent = '正确率';
+    $('#ss-total').textContent = d.n;
+    $('#ss-first').textContent = d.correct;
+    $('#ss-weak').textContent = d.pct + '%';
+    $('#sum-sub').textContent = d.pct >= 90 ? '很稳，继续保持。'
+      : (d.pct >= 60 ? '错的题再回去看一眼，重练一遍就记住了。' : '错的比较多，建议先回去复习巩固一下。');
+    if (d.wrong.length) {
+      $('#sum-weak').innerHTML = `<h3>错题（${d.wrong.length}）· 点开看答案</h3>` + d.wrong.map(id => weakItemHtml(QMAP.get(id), '')).join('');
+      acts.push({
+        act: 'retry', label: `重练错题（${d.wrong.length}）`, sub: '只重练刚才答错的题',
+        go: () => startTest({ cards: shuffle(d.wrong.map(id => QMAP.get(id))) }),
+      });
+    } else {
+      $('#sum-weak').innerHTML = d.n >= 3 ? '<h3>全部答对，太稳了。</h3>' : '';
+    }
+    const deck = deckFor(state.type, state.scope);
+    const cnt = Math.min(state.testCount || 10, deck.length);
+    acts.push({ act: 'again', label: '再来一组', sub: `重新随机抽 ${cnt} 题`, go: () => startTest({ count: state.testCount }) });
+    if (undoStack.length) acts.push({ act: 'undo', label: '撤回上一题', sub: '手滑点错？回到刚才那张', go: undoLast });
+    acts.push({ act: 'home', label: '返回首页', sub: '', go: closeOverlays });
+  } else {
+    $('#sum-title').textContent = '本组完成';
+    $('#ss-l1').textContent = '本组题数';
+    $('#ss-l2').textContent = '一次记住';
+    $('#ss-l3').textContent = '需加强';
+    $('#ss-total').textContent = d.n;
+    $('#ss-first').textContent = d.first;
+    $('#ss-weak').textContent = d.weak;
+    if (d.mode === 'learn') {
+      $('#sum-sub').textContent = `新学 ${d.n} 题，已进入「学习中」；复习时一次认出，即可升为「已掌握」。`;
+    } else {
+      $('#sum-sub').textContent = d.delta > 0
+        ? `新掌握 ${d.delta} 题，继续保持。`
+        : '这一组还没能升为「已掌握」，下组再巩固一下。';
+    }
+    if (d.weakIds.length) {
+      $('#sum-weak').innerHTML = `<h3>需加强（${d.weakIds.length}）· 点开看答案</h3>` + d.weakIds.map(id => weakItemHtml(QMAP.get(id), '')).join('');
+    } else {
+      $('#sum-weak').innerHTML = d.n >= 3 ? '<h3>全部一次记住，这组很稳。</h3>' : '';
+    }
+    const deck = deckFor(state.type, state.scope);
+    const st = deckStats(deck);
+    if (st.fresh > 0) acts.push({ act: 'learn', label: '继续学新词', sub: `剩余未学 ${st.fresh} 题 · 每组 ${Math.min(GROUP, st.fresh)} 题`, go: () => startSession('learn') });
+    const due = st.learning + st.master;
+    if (due > 0) acts.push({ act: 'review', label: '去复习巩固', sub: `待复习 ${due} 题（学习中 ${st.learning} · 已掌握 ${st.master}）`, go: () => startSession('review') });
+    if (undoStack.length) acts.push({ act: 'undo', label: '撤回上一题', sub: '手滑点错？回到刚才那张', go: undoLast });
+    acts.push({ act: 'home', label: '返回首页', sub: '', go: closeOverlays });
+  }
+
+  $('#sum-actions').innerHTML = acts.map((a, i) => `
+    <button class="s-btn ${i === 0 && a.act !== 'home' ? 'primary' : 'ghost'}" data-act="${a.act}" data-i="${i}">
+      <span class="s-main"><b>${a.label}</b>${a.sub ? `<small class="s-sub">${a.sub}</small>` : ''}</span>
+      <span class="s-arrow">›</span>
+    </button>`).join('');
+  $$('#sum-actions .s-btn').forEach(b => { b.onclick = () => acts[Number(b.dataset.i)].go(); });
+  sum.scrollTop = 0;
+}
+
+function closeOverlays() {
+  const wasInSession = !!state.session;
+  const wasInTest = !!state.test;
+  state.session = null;
+  state.test = null;
+  state.summary = null;
+  state.revealed = false;
+  setGlow(0);
+  closeTestDialog();
+  $('#player').classList.add('hidden');
+  $('#player').classList.remove('revealed');
+  $('#summary').classList.add('hidden');
+  renderHome();
+  window.scrollTo(0, 0);
+  if (wasInSession && validSession(store.session)) toast('已暂停 · 进度已保存，随时可继续');
+  else if (wasInTest && validTest(store.test)) toast('已暂停测试 · 进度已保存');
+}
+
+/* ---------- 随机测试 ---------- */
+function startTest(opts = {}) {
+  const deck = deckFor(state.type, state.scope);
+  if (!deck.length) return;
+  const count = Math.min(opts.count || state.testCount || Math.min(10, deck.length), deck.length);
+  state.testCount = count;
+  const cards = opts.cards ? opts.cards.slice() : shuffle(deck).slice(0, count);
+  state.mode = 'test';
+  state.session = null;
+  state.revealed = false;
+  state.summary = null;
+  state.test = { deck: cards, idx: 0, total: cards.length, records: [], animating: false };
+  clearUndo();
+  persistTest();
+  $('#summary').classList.add('hidden');
+  $('#player').classList.remove('hidden', 'revealed');
+  renderTestCard();
+  window.scrollTo(0, 0);
+}
+
+function renderTestCard() {
+  const t = state.test;
+  const q = t.deck[t.idx];
+  const player = $('#player');
+  player.classList.remove('t0', 't1', 't2', 't3', 'revealed');
+  player.classList.add('t' + themeFor(q.id));
+  state.revealed = false;
+  setGlow(0);
+
+  $('#wm').textContent = ['一', '二', '三'][q.paper - 1];
+  $('#p-badge').textContent = `${PAPER_NAME[q.paper]} · ${q.type} ${q.no}`;
+  const st = statusOf(q.id);
+  const flag = $('#p-flag');
+  if (st === 2) { flag.textContent = '已掌握'; flag.className = 'p-flag mastered'; }
+  else if (st === 1) { flag.textContent = '学习中'; flag.className = 'p-flag learn'; }
+  else { flag.textContent = '未学'; flag.className = 'p-flag new'; }
+
+  const isFill = q.type === '填空';
+  state.pick = null;
+  $('#qz-bar').hidden = true;
+  if (isFill) {
+    $('#p-q').innerHTML = fmtQ(q.q) + optionsHtml(q, null);
+    $('#p-reveal-wrap').hidden = true;
+    $('#sheet-ans').innerHTML = '';
+  } else {
+    state.pts = null;
+    $('#p-q').innerHTML = fmtQ(q.q);
+    $('#p-reveal-wrap').hidden = false;
+    $('#p-hint').textContent = '轻点屏幕查看答案';
+    $('#p-reveal').textContent = '查看答案';
+    $('#sheet-ans').innerHTML = pointsHtml(q, true);
+    $('#stamp-yes').textContent = '答对了';
+    $('#stamp-no').textContent = '没答对';
+  }
+  $('#sheet-scroll').scrollTop = 0;
+  $('#p-done').textContent = t.records.length;
+  $('#p-total').textContent = t.total;
+  $('#p-fill').style.width = (t.records.length / t.total * 100).toFixed(1) + '%';
+  $('#p-meta').textContent = '随机测试';
+
+  $('#sheet-actions').hidden = true;
+  $('#sheet-test').hidden = false;
+  $('#sheet-test').innerHTML = '';
+
+  const el = $('#p-card');
+  el.scrollTop = 0;
+  el.style.transition = '';
+  el.style.transform = '';
+  el.style.opacity = '';
+  el.classList.remove('want-yes', 'want-no', 'card-in');
+  void el.offsetWidth;
+  el.classList.add('card-in');
+}
+
+function renderTestGrade() {
+  const box = $('#sheet-test');
+  box.hidden = false;
+  $('#sheet-actions').hidden = true;
+  box.innerHTML = `
+    <div class="t-ask">对照答案，给自己打个分</div>
+    <div class="t-grade">
+      <button class="g-no" id="t-bad"><span>✗ 没答对</span><small>左滑</small></button>
+      <button class="g-yes" id="t-good"><span>✓ 答对了</span><small>右滑</small></button>
+    </div>`;
+  $('#t-bad').onclick = () => fly(false);
+  $('#t-good').onclick = () => fly(true);
+}
+
+function testGrade(ok) {
+  const t = state.test;
+  if (!t) return;
+  pushUndo('test');
+  t.records.push({ id: t.deck[t.idx].id, correct: !!ok });
+  if (t.idx === t.deck.length - 1) { finishTest(); return; }
+  t.idx++;
+  state.revealed = false;
+  $('#player').classList.remove('revealed');
+  persistTest();
+  renderTestCard();
+}
+
+function finishTest() {
+  const t = state.test;
+  const correct = t.records.filter(r => r.correct).length;
+  const wrong = t.records.filter(r => !r.correct).map(r => r.id);
+  const pct = t.total ? Math.round(correct / t.total * 100) : 0;
+  state.summary = { mode: 'test', n: t.total, correct, pct, wrong };
+  store.lastTest[state.type] = { score: correct, total: t.total };
+  store.test = null;
+  store.history = (store.history || []).concat([{
+    t: Date.now(), mode: 'test', type: state.type, scope: state.scope,
+    n: t.total, correct, pct,
+  }]).slice(-30);
+  saveStore();
+  state.test = null;
+  state.revealed = false;
+  setGlow(0);
+  $('#player').classList.add('hidden');
+  $('#player').classList.remove('revealed');
+  renderSummary();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 随机测试设置弹窗 ---------- */
+let dialogCount = 10;
+function closeTestDialog() { $('#dialog-test').hidden = true; }
+function renderTestDialog() {
+  const n = deckFor(state.type, state.scope).length;
+  const opts = [...new Set([10, 20, n])].filter(x => x > 0 && x <= n);
+  if (!opts.includes(dialogCount)) dialogCount = n > 10 ? 10 : n;
+  const scopeName = state.scope === 'all' ? '全部' : PAPER_NAME[state.scope];
+  const overlay = $('#dialog-test');
+  overlay.innerHTML = `<div class="dialog" role="dialog" aria-modal="true">
+    <h3>随机测试</h3>
+    <p class="d-info">${state.type} · ${scopeName} · 共 ${n} 题，随机抽取；${state.type === '填空' ? '四选一作答，点选项自动判分' : '先自己在脑中背，点开核对要点后自评'}</p>
+    <div class="d-label">题量</div>
+    <div class="d-opts">${opts.map(x => `<button data-n="${x}" class="${x === dialogCount ? 'on' : ''}">${x === n ? `全部 ${n} 题` : `${x} 题`}</button>`).join('')}</div>
+    <div class="d-actions">
+      <button class="d-cancel" id="d-cancel">取消</button>
+      <button class="d-go" id="d-start">开始测试</button>
+    </div>
+  </div>`;
+  overlay.hidden = false;
+  overlay.querySelectorAll('.d-opts button').forEach(b => {
+    b.onclick = () => { dialogCount = Number(b.dataset.n); renderTestDialog(); };
+  });
+  $('#d-cancel').onclick = closeTestDialog;
+  $('#d-start').onclick = () => { closeTestDialog(); startTest({ count: dialogCount }); };
+}
+function openTestDialog() {
+  const n = deckFor(state.type, state.scope).length;
+  if (!n) return;
+  if (validTest(store.test) && store.test.type === state.type && String(store.test.scope) === state.scope) {
+    if (resumeTest(store.test)) { toast('已接着上次的测试'); return; }
+  }
+  dialogCount = n > 10 ? 10 : n;
+  renderTestDialog();
+}
+
+/* ---------- 滑动 / 轻点 ---------- */
+function initDrag() {
+  const el = $('#p-card');
+  el.addEventListener('pointerdown', e => {
+    if (state.type === '填空') return;   // 四选一：卡片内是选项按钮，不接管指针
+    if ((!state.session && !state.test) || (state.session && state.session.animating) || (state.test && state.test.animating)) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, dx: 0, moved: false, pid: e.pointerId, swipe: state.revealed };
+    el.classList.remove('card-in');
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  el.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved) {
+      if (!drag.swipe) return;
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.moved = true;
+      el.style.transition = 'none';
+    }
+    drag.dx = dx;
+    el.style.transform = `translate(${dx}px, ${dy * 0.12}px) rotate(${dx / 24}deg)`;
+    el.classList.toggle('want-yes', dx > 14);
+    el.classList.toggle('want-no', dx < -14);
+    setGlow(Math.max(-1, Math.min(1, dx / 110)));
+  });
+  const end = (e, cancelled) => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const d = drag;
+    drag = null;
+    lastDragEnd = performance.now();
+    if (d.moved) {
+      if (!cancelled && Math.abs(d.dx) > 88) {
+        fly(d.dx > 0);
+      } else {
+        el.style.transition = 'transform .26s cubic-bezier(.2, .8, .3, 1.15)';
+        el.style.transform = '';
+        el.classList.remove('want-yes', 'want-no');
+        setGlow(0);
+        setTimeout(() => { el.style.transition = ''; }, 280);
+      }
+    } else if (!cancelled && !state.revealed) {
+      reveal();
+    }
+  };
+  el.addEventListener('pointerup', e => end(e, false));
+  el.addEventListener('pointercancel', e => end(e, true));
+}
+
+function onKey(e) {
+  if (e.key === 'Escape' && !$('#dialog-test').hidden) { closeTestDialog(); return; }
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) {
+    if (undoStack.length) { e.preventDefault(); undoLast(); }
+    return;
+  }
+  if (!state.session && !state.test) return;
+  const isBtn = e.target && e.target.tagName === 'BUTTON';
+  if (e.key === 'Escape') { closeOverlays(); return; }
+  if (state.type === '填空') {
+    if (!state.pick) {
+      const k = /^[a-dA-D]$/.test(e.key) ? e.key.toUpperCase() : (/^[1-4]$/.test(e.key) ? 'ABCD'[Number(e.key) - 1] : null);
+      if (k) { e.preventDefault(); pickOption(k); }
+    } else if ((e.key === 'Enter' || e.key === ' ') && !isBtn) {
+      e.preventDefault();
+      qzAdvance();
+    }
+    return;
+  }
+  if (e.key === ' ' || e.key === 'Enter') {
+    if (isBtn) return;
+    e.preventDefault();
+    if (!state.revealed) reveal();
+    return;
+  }
+  if (state.revealed && e.key === 'ArrowRight') {
+    e.preventDefault();
+    fly(true);
+  } else if (state.revealed && e.key === 'ArrowLeft') {
+    e.preventDefault();
+    fly(false);
+  }
+}
+
+/* ---------- 初始化 ---------- */
+function init() {
+  store = loadStore();
+  saveStore();
+  state.type = store.pref.type;
+  state.scope = String(store.pref.scope);
+
+  $('#type-seg').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    store.pref.type = btn.dataset.type;
+    saveStore();
+    renderHome();
+  });
+  $('#scope-chips').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    store.pref.scope = btn.dataset.scope;
+    saveStore();
+    renderHome();
+  });
+  $('#btn-learn').addEventListener('click', () => startSession('learn'));
+  $('#btn-review').addEventListener('click', () => startSession('review'));
+  $('#btn-test').addEventListener('click', openTestDialog);
+  $('#dialog-test').addEventListener('click', e => { if (e.target.id === 'dialog-test') closeTestDialog(); });
+  $('#p-exit').addEventListener('click', () => closeOverlays());
+  $('#j-no').addEventListener('click', () => fly(false));
+  $('#j-yes').addEventListener('click', () => fly(true));
+  $('#qz-next').addEventListener('click', qzAdvance);
+  $('#p-q').addEventListener('click', e => {
+    if (state.type !== '填空') return;
+    const opt = e.target.closest('.q-opt');
+    if (opt) pickOption(opt.dataset.k);
+  });
+  $('#sheet-ans').addEventListener('click', e => {
+    if (state.type !== '简答' || state.test || !state.revealed) return;
+    const s = state.session;
+    if (!s) return;
+    const q = QMAP.get(s.queue[0].id);
+    if (!q) return;
+    const { pts } = parsePoints(q.a);
+    const st = state.pts && state.pts.id === q.id && state.pts.open.length === pts.length ? state.pts : (state.pts = { id: q.id, open: pts.map(() => false) });
+    if (e.target.closest('[data-ptall]')) {
+      const opened = st.open.filter(Boolean).length;
+      st.open = pts.map(() => opened !== pts.length);
+      $('#sheet-ans').innerHTML = pointsHtml(q, false);
+      return;
+    }
+    const item = e.target.closest('.pt-item');
+    if (item) {
+      const i = Number(item.dataset.pt);
+      st.open[i] = !st.open[i];
+      $('#sheet-ans').innerHTML = pointsHtml(q, false);
+    }
+  });
+  $('#player').addEventListener('click', e => {
+    if (state.revealed || (!state.session && !state.test)) return;
+    if (e.target.closest('.p-back')) return;
+    if (performance.now() - lastDragEnd < 350) return;
+    reveal();
+  });
+  initDrag();
+  document.addEventListener('keydown', onKey);
+  $('#p-undo').addEventListener('click', undoLast);
+
+  renderHome();
+  restorePaused();
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+}
+</script>
+</body>
+</html>
